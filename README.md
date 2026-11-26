@@ -4,7 +4,8 @@ Automated GitHub repository radar that discovers top Computer Science open-sourc
 
 ## Features
 
-- **General Topic Top 20 + Per-Topic Top 10 Digests**: By default, posts the Top 20 overall repositories across all configured CS topics into your forum group's **General** topic, and posts each CS topic's Top 10 (`Machine Learning`, `LLM`, `Distributed Systems`, `Databases`, `Cybersecurity`, `Compilers`, `Operating Systems`, `Algorithms`) into its own Telegram forum thread.
+- **Newly Created & Hyped Discovery**: Searches for repositories **created within the last 30 days** (`--created-within-days 30`, automatically widening to `90` days for niche topics if fewer than 10 repos exist) and ranks them by **star velocity** (`🔥 stars/day`) so fresh breakout projects rise above old incumbents.
+- **General Topic Top 20 + Per-Topic Top 10 Digests**: By default, posts the Top 20 overall newly hyped repositories across all configured CS topics into your forum group's **General** topic, and posts each CS topic's Top 10 (`Machine Learning`, `LLM`, `Distributed Systems`, `Databases`, `Cybersecurity`, `Compilers`, `Operating Systems`, `Algorithms`) into its own Telegram forum thread.
 - **Auto-Managed Telegram Forum Topics**: Automatically creates missing forum topics via `createForumTopic` and persists `slug -> message_thread_id` in `data/forum_topics.json` so subsequent runs post cleanly into the same threads.
 - **Cross-Topic & Historical Deduplication**: Avoids repeating the same repository across topics in the same run and tracks posted repos in `data/posted_history.json` (by both `full_name` and `repo_id`) with a configurable cooldown window (`--cooldown-days`, default `30`).
 - **Zero Third-Party Runtime Dependencies**: Pure Python 3.11+ standard library—works cleanly locally and in GitHub Actions without `pip install`.
@@ -75,9 +76,11 @@ Useful CLI flags:
 - `--no-general` — Disable posting to the **General** topic.
 - `--combined` — Send a single combined Top N digest across all topics instead of General + per-topic forum threads.
 - `--topics "llm,compilers,database"` — Override `config/topics.json`.
-- `--lookback-days 30` — Require recent push activity within the last N days (`0` disables).
-- `--created-within-days 30` — Focus on newer repositories created within the last N days.
-- `--min-stars 100` — Minimum star threshold.
+- `--created-within-days 30` — Primary discovery window for newly created repositories (default: `30`; `0` disables).
+- `--fallback-created-days 90` — Wider creation window used automatically if a niche topic has fewer than `--top` repos (default: `90`; `0` disables).
+- `--sort hype` — Ranking mode: `hype` (stars/day velocity, default) or `stars` (total stars).
+- `--min-stars 10` — Minimum star threshold (default: `10`).
+- `--lookback-days 0` — Optional filter requiring push activity within N days (default: `0`, disabled).
 - `--cooldown-days 30` — Days before a posted repo can be featured again (`0` = never repost).
 - `--forum-topics-file data/forum_topics.json` — Path to persisted Telegram forum thread IDs.
 - `--no-auto-create-topics` — Do not auto-create missing Telegram forum topics.

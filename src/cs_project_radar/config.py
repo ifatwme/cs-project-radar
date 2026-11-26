@@ -13,6 +13,7 @@ from .models import RadarConfig, TopicSpec
 DEFAULT_TOPICS_FILE = Path("config/topics.json")
 DEFAULT_HISTORY_FILE = Path("data/posted_history.json")
 DEFAULT_FORUM_TOPICS_FILE = Path("data/forum_topics.json")
+VALID_SORT_MODES = ("hype", "stars")
 DEFAULT_TOPICS = (
     TopicSpec("machine-learning", "Machine Learning"),
     TopicSpec("llm", "LLM"),
@@ -41,10 +42,7 @@ def default_topic_label(slug: str) -> str:
     words = [part for part in slug.strip().replace("_", "-").split("-") if part]
     if not words:
         return slug.strip()
-    formatted = [
-        _ACRONYM_LABELS.get(w.lower(), w.capitalize())
-        for w in words
-    ]
+    formatted = [_ACRONYM_LABELS.get(w.lower(), w.capitalize()) for w in words]
     return " ".join(formatted)
 
 
@@ -139,7 +137,9 @@ def build_config(
     top_n: int | None = None,
     lookback_days: int | None = None,
     created_within_days: int | None = None,
+    fallback_created_days: int | None = None,
     min_stars: int | None = None,
+    sort_by: str | None = None,
     per_topic_limit: int | None = None,
     cooldown_days: int | None = None,
     include_forks: bool = False,
@@ -181,6 +181,7 @@ def build_config(
     env_general_top_n = _env_int("RADAR_GENERAL_TOP_N")
     env_lookback = _env_int("RADAR_LOOKBACK_DAYS")
     env_created = _env_int("RADAR_CREATED_WITHIN_DAYS")
+    env_fallback_created = _env_int("RADAR_FALLBACK_CREATED_DAYS")
     env_min_stars = _env_int("RADAR_MIN_STARS")
     env_per_topic = _env_int("RADAR_PER_TOPIC_LIMIT")
     env_cooldown = _env_int("RADAR_COOLDOWN_DAYS")
@@ -194,15 +195,27 @@ def build_config(
     resolved_lookback = (
         lookback_days
         if lookback_days is not None
-        else (env_lookback if env_lookback is not None else 30)
+        else (env_lookback if env_lookback is not None else 0)
     )
     resolved_created_within = (
-        created_within_days if created_within_days is not None else env_created
+        created_within_days
+        if created_within_days is not None
+        else (env_created if env_created is not None else 30)
+    )
+    resolved_fallback_created = (
+        fallback_created_days
+        if fallback_created_days is not None
+        else (env_fallback_created if env_fallback_created is not None else 90)
     )
     resolved_min_stars = (
         min_stars
         if min_stars is not None
-        else (env_min_stars if env_min_stars is not None else 100)
+        else (env_min_stars if env_min_stars is not None else 10)
+    )
+    resolved_sort = (
+        sort_by
+        if sort_by is not None
+        else (os.environ.get("RADAR_SORT_BY", "").strip().lower() or "hype")
     )
     resolved_per_topic = (
         per_topic_limit
@@ -225,8 +238,12 @@ def build_config(
         raise ValueError("lookback_days must be >= 0.")
     if resolved_created_within is not None and resolved_created_within < 0:
         raise ValueError("created_within_days must be >= 0.")
+    if resolved_fallback_created is not None and resolved_fallback_created < 0:
+        raise ValueError("fallback_created_days must be >= 0.")
     if resolved_min_stars < 0:
         raise ValueError("min_stars must be >= 0.")
+    if resolved_sort not in VALID_SORT_MODES:
+        raise ValueError(f"sort_by must be one of {VALID_SORT_MODES}, got {resolved_sort!r}.")
     if not (1 <= resolved_per_topic <= 100):
         raise ValueError("per_topic_limit must be between 1 and 100.")
     if resolved_cooldown < 0:
@@ -250,7 +267,9 @@ def build_config(
         top_n=resolved_top_n,
         lookback_days=resolved_lookback,
         created_within_days=resolved_created_within,
+        fallback_created_days=resolved_fallback_created,
         min_stars=resolved_min_stars,
+        sort_by=resolved_sort,
         per_topic_limit=resolved_per_topic,
         cooldown_days=resolved_cooldown,
         include_forks=include_forks,

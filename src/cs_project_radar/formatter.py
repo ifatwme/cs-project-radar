@@ -20,6 +20,16 @@ def format_stars(count: int) -> str:
     return str(count)
 
 
+def format_velocity(stars_per_day: float) -> str:
+    """Format star velocity compactly as stars per day (e.g., '895/d', '1.2k/d', '4.5/d')."""
+    if stars_per_day >= 1_000:
+        value = f"{stars_per_day / 1_000:.1f}"
+        return f"{value.removesuffix('.0')}k/d"
+    if stars_per_day >= 10:
+        return f"{int(round(stars_per_day))}/d"
+    return f"{stars_per_day:.1f}/d"
+
+
 def truncate_description(text: str, max_chars: int = 140) -> str:
     """Normalize whitespace and truncate repository description cleanly."""
     normalized = " ".join(text.split())
@@ -44,18 +54,25 @@ def _format_repo_item(
     repo: Repository,
     *,
     rank: int,
+    generated_at: datetime,
     description_max_chars: int,
 ) -> str:
     url = html.escape(repo.html_url, quote=True)
     name = html.escape(repo.full_name, quote=True)
     stars = format_stars(repo.stargazers_count)
     language = html.escape(repo.language or "Unknown", quote=True)
-    tags = repo.matched_topics or repo.topics[:2]
-    tags_text = html.escape(", ".join(f"#{t}" for t in tags[:3]) if tags else "#cs", quote=True)
     desc = html.escape(truncate_description(repo.description, description_max_chars), quote=True)
+    created = repo.created_date()
+    if created:
+        velocity = format_velocity(repo.stars_per_day(generated_at))
+        meta = f"⭐ {stars} (🔥 {velocity}) · 💻 {language} · 📅 {created}"
+    else:
+        tags = repo.matched_topics or repo.topics[:2]
+        tags_text = html.escape(", ".join(f"#{t}" for t in tags[:3]) if tags else "#cs", quote=True)
+        meta = f"⭐ {stars} · 💻 {language} · 🏷 {tags_text}"
     return (
         f"<b>{rank}. <a href=\"{url}\">{name}</a></b>\n"
-        f"⭐ {stars} · 💻 {language} · 🏷 {tags_text}\n"
+        f"{meta}\n"
         f"{desc}"
     )
 
@@ -86,7 +103,7 @@ def _build_combined_header(
     escaped_topics = html.escape(topic_preview, quote=True)
     return (
         f"<b>📡 {escaped_title} — Top {repo_count} GitHub Repos{part_suffix}</b>\n"
-        f"<i>{date_str} · Topics: {escaped_topics}</i>"
+        f"<i>{date_str} · Newly created &amp; hyped · Topics: {escaped_topics}</i>"
     )
 
 
@@ -105,7 +122,7 @@ def _build_topic_header(
     part_suffix = f" (Part {part[0]}/{part[1]})" if part else ""
     return (
         f"<b>📡 {escaped_label} — Top {repo_count} GitHub Repos{part_suffix}</b>\n"
-        f"<i>{date_str} · {escaped_title} · #{escaped_slug}</i>"
+        f"<i>{date_str} · Newly created &amp; hyped · {escaped_title} · #{escaped_slug}</i>"
     )
 
 
@@ -151,12 +168,18 @@ def _assemble_chunks(
 def _render_with_tightening(
     repos: Sequence[Repository],
     *,
+    generated_at: datetime,
     header_builder: Callable[[tuple[int, int] | None], str],
     max_message_length: int,
     description_max_chars: int,
 ) -> list[str]:
     items = [
-        _format_repo_item(repo, rank=idx, description_max_chars=description_max_chars)
+        _format_repo_item(
+            repo,
+            rank=idx,
+            generated_at=generated_at,
+            description_max_chars=description_max_chars,
+        )
         for idx, repo in enumerate(repos, start=1)
     ]
     messages = _assemble_chunks(
@@ -170,7 +193,12 @@ def _render_with_tightening(
     tighter_cap = min(description_max_chars, 80)
     if tighter_cap < description_max_chars:
         tighter_items = [
-            _format_repo_item(repo, rank=idx, description_max_chars=tighter_cap)
+            _format_repo_item(
+                repo,
+                rank=idx,
+                generated_at=generated_at,
+                description_max_chars=tighter_cap,
+            )
             for idx, repo in enumerate(repos, start=1)
         ]
         return _assemble_chunks(
@@ -201,6 +229,7 @@ def format_digest(
     )
     return _render_with_tightening(
         repos,
+        generated_at=timestamp,
         header_builder=lambda part: _build_combined_header(
             title=title,
             repo_count=len(repos),
@@ -229,6 +258,7 @@ def format_topic_digest(
     timestamp = generated_at or datetime.now(timezone.utc)
     return _render_with_tightening(
         repos,
+        generated_at=timestamp,
         header_builder=lambda part: _build_topic_header(
             topic=topic,
             title=title,

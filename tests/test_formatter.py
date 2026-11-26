@@ -9,6 +9,7 @@ from cs_project_radar.formatter import (
     format_digest,
     format_stars,
     format_topic_digest,
+    format_velocity,
     truncate_description,
 )
 from cs_project_radar.models import Repository, TopicSpec
@@ -36,6 +37,9 @@ class TestFormatter(unittest.TestCase):
         self.assertEqual(format_stars(1200), "1.2k")
         self.assertEqual(format_stars(15000), "15k")
         self.assertEqual(format_stars(1200000), "1.2M")
+        self.assertEqual(format_velocity(4.25), "4.2/d")
+        self.assertEqual(format_velocity(85.4), "85/d")
+        self.assertEqual(format_velocity(1250.0), "1.2k/d")
 
         self.assertEqual(truncate_description("   \n  "), "No description provided.")
         self.assertEqual(truncate_description("hello\nworld   test", max_chars=50), "hello world test")
@@ -52,6 +56,9 @@ class TestFormatter(unittest.TestCase):
         msg = messages[0]
         self.assertLessEqual(len(msg), 4000)
         self.assertIn("Top 10 GitHub Repos", msg)
+        self.assertIn("Newly created &amp; hyped", msg)
+        self.assertIn("🔥", msg)
+        self.assertIn("📅 2026-01-01", msg)
         self.assertIn("Fast &amp; &lt;safe&gt; engine", msg)
         self.assertIn('<a href="https://github.com/org/project-1">org/project-1</a>', msg)
 

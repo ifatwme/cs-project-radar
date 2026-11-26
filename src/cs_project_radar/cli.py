@@ -13,7 +13,12 @@ from typing import Callable, Sequence
 from .config import build_config
 from .formatter import format_digest, format_topic_digest
 from .forum_topics import ForumTopicStore
-from .github_client import GitHubAPIError, GitHubClient, load_repositories_from_file
+from .github_client import (
+    GitHubAPIError,
+    GitHubClient,
+    load_repositories_from_file,
+    sort_repositories,
+)
 from .history import HistoryStore
 from .models import RadarConfig, Repository, TopicSpec
 from .telegram_client import TelegramAPIError, TelegramClient
@@ -25,7 +30,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     """Parse CLI arguments."""
     parser = argparse.ArgumentParser(
         prog="cs-project-radar",
-        description="Extract top CS GitHub repositories and push General Top 20 + per-topic Top 10 digests to Telegram.",
+        description="Extract newly created & hyped CS GitHub repositories and push General Top 20 + per-topic Top 10 digests to Telegram.",
     )
     parser.add_argument(
         "--top",
@@ -65,19 +70,31 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         "--lookback-days",
         type=int,
         default=None,
-        help="Require repositories to have been pushed within the last N days (default: 30).",
+        help="Optional filter: require repositories pushed within the last N days (default: 0, disabled).",
     )
     parser.add_argument(
         "--created-within-days",
         type=int,
         default=None,
-        help="Optional filter: require repositories created within the last N days.",
+        help="Primary window: require repositories created within the last N days (default: 30, 0 disables).",
+    )
+    parser.add_argument(
+        "--fallback-created-days",
+        type=int,
+        default=None,
+        help="Wider creation window (days) used automatically if a niche topic has fewer than --top repos (default: 90, 0 disables).",
     )
     parser.add_argument(
         "--min-stars",
         type=int,
         default=None,
-        help="Minimum star count filter (default: 100).",
+        help="Minimum star count filter (default: 10).",
+    )
+    parser.add_argument(
+        "--sort",
+        choices=("hype", "stars"),
+        default=None,
+        help="Ranking mode: 'hype' (stars/day velocity, default) or 'stars' (total stars).",
     )
     parser.add_argument(
         "--per-topic-limit",
@@ -151,6 +168,9 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
 def _group_mock_repositories(
     repos: Sequence[Repository],
     topics: Sequence[TopicSpec],
+    *,
+    sort_by: str,
+    now: datetime,
 ) -> dict[str, list[Repository]]:
     grouped: dict[str, list[Repository]] = {t.slug: [] for t in topics}
     for repo in repos:
@@ -163,11 +183,16 @@ def _group_mock_repositories(
         if not matched_any and topics:
             first_slug = topics[0].slug
             grouped[first_slug].append(repo.with_matched_topics((first_slug,)))
+    for slug in grouped:
+        grouped[slug] = sort_repositories(grouped[slug], sort_by=sort_by, now=now)
     return grouped
 
 
 def _merge_candidates_across_topics(
     candidates_by_topic: dict[str, list[Repository]],
+    *,
+    sort_by: str = "hype",
+    now: datetime | None = None,
 ) -> list[Repository]:
     by_id: dict[int, Repository] = {}
     matched_map: dict[int, list[str]] = {}
@@ -183,8 +208,7 @@ def _merge_candidates_across_topics(
         repo.with_matched_topics(tuple(sorted(matched_map[repo.repo_id])))
         for repo in by_id.values()
     ]
-    merged.sort(key=lambda r: (-r.stargazers_count, -r.forks_count, r.full_name.lower()))
-    return merged
+    return sort_repositories(merged, sort_by=sort_by, now=now)
 
 
 def _resolve_telegram_client(
@@ -253,21 +277,27 @@ def _run_combined(
     current_time: datetime,
     since_date,
     created_since,
+    fallback_created_since,
 ) -> int:
     topic_slugs = [t.slug for t in config.topics]
     if mock_input is not None:
         candidates = load_repositories_from_file(mock_input)
         if not config.include_forks:
             candidates = [r for r in candidates if not r.is_fork]
+        candidates = sort_repositories(candidates, sort_by=config.sort_by, now=current_time)
     else:
         gh = github_client or GitHubClient(token=config.github_token)
         candidates = gh.fetch_top_repositories(
             topic_slugs,
             since_date=since_date,
             created_since=created_since,
+            fallback_created_since=fallback_created_since,
+            min_results_per_topic=config.top_n,
             min_stars=config.min_stars,
             per_topic_limit=config.per_topic_limit,
             include_forks=config.include_forks,
+            sort_by=config.sort_by,
+            now=current_time,
         )
 
     history = HistoryStore.load(config.history_path) if config.use_history else None
@@ -318,6 +348,7 @@ def _run_per_topic(
     current_time: datetime,
     since_date,
     created_since,
+    fallback_created_since,
     sleep_fn: Callable[[float], None],
 ) -> int:
     topic_slugs = [t.slug for t in config.topics]
@@ -325,16 +356,25 @@ def _run_per_topic(
         mock_repos = load_repositories_from_file(mock_input)
         if not config.include_forks:
             mock_repos = [r for r in mock_repos if not r.is_fork]
-        candidates_by_topic = _group_mock_repositories(mock_repos, config.topics)
+        candidates_by_topic = _group_mock_repositories(
+            mock_repos,
+            config.topics,
+            sort_by=config.sort_by,
+            now=current_time,
+        )
     else:
         gh = github_client or GitHubClient(token=config.github_token)
         candidates_by_topic = gh.fetch_repositories_by_topic(
             topic_slugs,
             since_date=since_date,
             created_since=created_since,
+            fallback_created_since=fallback_created_since,
+            min_results_per_topic=config.top_n,
             min_stars=config.min_stars,
             per_topic_limit=config.per_topic_limit,
             include_forks=config.include_forks,
+            sort_by=config.sort_by,
+            now=current_time,
         )
 
     history = HistoryStore.load(config.history_path) if config.use_history else None
@@ -355,7 +395,11 @@ def _run_per_topic(
     dry_run_sections: list[str] = []
 
     if config.general_top_n > 0:
-        merged_candidates = _merge_candidates_across_topics(candidates_by_topic)
+        merged_candidates = _merge_candidates_across_topics(
+            candidates_by_topic,
+            sort_by=config.sort_by,
+            now=current_time,
+        )
         general_eligible = (
             history.filter_unposted(
                 merged_candidates,
@@ -498,6 +542,11 @@ def run_radar(
         if config.created_within_days is not None and config.created_within_days > 0
         else None
     )
+    fallback_created_since = (
+        (current_time - timedelta(days=config.fallback_created_days)).date()
+        if config.fallback_created_days is not None and config.fallback_created_days > 0
+        else None
+    )
 
     if config.per_topic_mode:
         return _run_per_topic(
@@ -508,6 +557,7 @@ def run_radar(
             current_time=current_time,
             since_date=since_date,
             created_since=created_since,
+            fallback_created_since=fallback_created_since,
             sleep_fn=sleep_fn,
         )
     return _run_combined(
@@ -518,6 +568,7 @@ def run_radar(
         current_time=current_time,
         since_date=since_date,
         created_since=created_since,
+        fallback_created_since=fallback_created_since,
     )
 
 
@@ -544,7 +595,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             top_n=args.top,
             lookback_days=args.lookback_days,
             created_within_days=args.created_within_days,
+            fallback_created_days=args.fallback_created_days,
             min_stars=args.min_stars,
+            sort_by=args.sort,
             per_topic_limit=args.per_topic_limit,
             cooldown_days=args.cooldown_days,
             include_forks=args.include_forks,

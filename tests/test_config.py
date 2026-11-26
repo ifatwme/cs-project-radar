@@ -89,7 +89,11 @@ class TestConfig(unittest.TestCase):
                 )
                 self.assertEqual(cfg.top_n, 10)
                 self.assertEqual(cfg.general_top_n, 25)
-                self.assertEqual(cfg.lookback_days, 30)
+                self.assertEqual(cfg.lookback_days, 0)
+                self.assertEqual(cfg.created_within_days, 30)
+                self.assertEqual(cfg.fallback_created_days, 90)
+                self.assertEqual(cfg.min_stars, 10)
+                self.assertEqual(cfg.sort_by, "hype")
                 self.assertTrue(cfg.per_topic_mode)
 
             with patch.dict(os.environ, {}, clear=True):
@@ -109,5 +113,9 @@ class TestConfig(unittest.TestCase):
                     build_config(env_file=None, topics_file=topics_path, top_n=0)
                 with self.assertRaises(ValueError):
                     build_config(env_file=None, topics_file=topics_path, general_top_n=-1)
+                with self.assertRaises(ValueError):
+                    build_config(env_file=None, topics_file=topics_path, fallback_created_days=-1)
+                with self.assertRaises(ValueError):
+                    build_config(env_file=None, topics_file=topics_path, sort_by="invalid")
                 with self.assertRaises(ValueError):
                     build_config(env_file=None, topics_file=topics_path, min_stars=-1)

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime, timezone
 import io
 import json
 from pathlib import Path
@@ -16,7 +16,9 @@ from cs_project_radar.github_client import (
     GitHubRateLimitError,
     build_search_query,
     load_repositories_from_file,
+    sort_repositories,
 )
+from cs_project_radar.models import Repository
 
 
 class _FakeHTTPResponse:
@@ -39,6 +41,7 @@ def _make_item(
     stars: int,
     *,
     forks: int = 10,
+    created_at: str = "2026-11-20T00:00:00Z",
     is_fork: bool = False,
     archived: bool = False,
 ) -> dict:
@@ -51,8 +54,8 @@ def _make_item(
         "forks_count": forks,
         "language": "Python",
         "topics": ["llm"],
-        "pushed_at": "2026-11-20T00:00:00Z",
-        "created_at": "2026-01-01T00:00:00Z",
+        "pushed_at": "2026-11-25T00:00:00Z",
+        "created_at": created_at,
         "fork": is_fork,
         "archived": archived,
     }
@@ -72,8 +75,23 @@ class TestGitHubClient(unittest.TestCase):
             "topic:llm pushed:>=2026-11-12 created:>=2026-10-27 stars:>=150 archived:false is:public fork:false",
         )
 
+    def test_sort_repositories_hype_vs_stars(self) -> None:
+        now = datetime(2026, 11, 26, 12, 0, tzinfo=timezone.utc)
+        fresh_viral = Repository.from_github_item(
+            _make_item(1, "org/fresh-viral", 800, created_at="2026-11-25T12:00:00Z")
+        )
+        older_larger = Repository.from_github_item(
+            _make_item(2, "org/older-larger", 1200, created_at="2026-11-01T12:00:00Z")
+        )
+        by_hype = sort_repositories([older_larger, fresh_viral], sort_by="hype", now=now)
+        self.assertEqual([r.full_name for r in by_hype], ["org/fresh-viral", "org/older-larger"])
+
+        by_stars = sort_repositories([older_larger, fresh_viral], sort_by="stars", now=now)
+        self.assertEqual([r.full_name for r in by_stars], ["org/older-larger", "org/fresh-viral"])
+
     def test_fetch_top_repositories_deduplicates_merges_and_sorts(self) -> None:
         seen_headers: list[dict[str, str]] = []
+        now = datetime(2026, 11, 26, 0, 0, tzinfo=timezone.utc)
 
         def fake_urlopen(request, timeout=15.0):
             seen_headers.append(dict(request.header_items()))
@@ -99,28 +117,52 @@ class TestGitHubClient(unittest.TestCase):
             )
 
         client = GitHubClient(token="ghp_test", urlopen_fn=fake_urlopen, sleep_fn=lambda _: None)
-        repos = client.fetch_top_repositories(["llm", "database"], since_date=date(2026, 11, 12))
+        repos = client.fetch_top_repositories(
+            ["llm", "database"],
+            created_since=date(2026, 10, 27),
+            sort_by="hype",
+            now=now,
+        )
 
         self.assertEqual([r.full_name for r in repos], ["org/db-engine", "org/shared-repo"])
         shared = repos[1]
         self.assertEqual(shared.matched_topics, ("database", "llm"))
         self.assertEqual(seen_headers[0].get("Authorization"), "Bearer ghp_test")
 
-    def test_fetch_repositories_by_topic_ranks_separately(self) -> None:
+    def test_fetch_repositories_by_topic_widens_with_fallback_created_since(self) -> None:
+        queries: list[str] = []
+        now = datetime(2026, 11, 26, 0, 0, tzinfo=timezone.utc)
+
         def fake_urlopen(request, timeout=15.0):
             q = parse_qs(urlparse(request.full_url).query)["q"][0]
-            if "topic:llm" in q:
+            queries.append(q)
+            if "created:>=2026-10-27" in q:
                 return _FakeHTTPResponse(
-                    {"items": [_make_item(1, "org/llm-low", 200), _make_item(2, "org/llm-high", 900)]}
+                    {"items": [_make_item(1, "org/new-compiler", 200, created_at="2026-11-24T00:00:00Z")]}
                 )
             return _FakeHTTPResponse(
-                {"items": [_make_item(3, "org/db-top", 3000), _make_item(4, "org/db-fork", 9999, is_fork=True)]}
+                {
+                    "items": [
+                        _make_item(1, "org/new-compiler", 200, created_at="2026-11-24T00:00:00Z"),
+                        _make_item(2, "org/older-compiler", 500, created_at="2026-09-10T00:00:00Z"),
+                    ]
+                }
             )
 
         client = GitHubClient(urlopen_fn=fake_urlopen, sleep_fn=lambda _: None)
-        by_topic = client.fetch_repositories_by_topic(["llm", "database"])
-        self.assertEqual([r.full_name for r in by_topic["llm"]], ["org/llm-high", "org/llm-low"])
-        self.assertEqual([r.full_name for r in by_topic["database"]], ["org/db-top"])
+        by_topic = client.fetch_repositories_by_topic(
+            ["compilers"],
+            created_since=date(2026, 10, 27),
+            fallback_created_since=date(2026, 8, 28),
+            min_results_per_topic=5,
+            sort_by="hype",
+            now=now,
+        )
+        self.assertEqual(len(queries), 2)
+        self.assertEqual(
+            [r.full_name for r in by_topic["compilers"]],
+            ["org/new-compiler", "org/older-compiler"],
+        )
 
     def test_rate_limit_partial_vs_total_failure(self) -> None:
         def rate_limit_error(url: str) -> HTTPError:
@@ -138,7 +180,11 @@ class TestGitHubClient(unittest.TestCase):
                 return _FakeHTTPResponse({"items": [_make_item(10, "org/ok-repo", 1200)]})
             raise rate_limit_error(request.full_url)
 
-        partial_client = GitHubClient(urlopen_fn=partial_urlopen, sleep_fn=lambda _: None)
+        partial_client = GitHubClient(
+            urlopen_fn=partial_urlopen,
+            sleep_fn=lambda _: None,
+            max_rate_limit_wait=0.0,
+        )
         repos = partial_client.fetch_top_repositories(["llm", "compilers"])
         self.assertEqual(len(repos), 1)
         self.assertEqual(repos[0].full_name, "org/ok-repo")
@@ -149,7 +195,11 @@ class TestGitHubClient(unittest.TestCase):
         def total_fail_urlopen(request, timeout=15.0):
             raise rate_limit_error(request.full_url)
 
-        fail_client = GitHubClient(urlopen_fn=total_fail_urlopen, sleep_fn=lambda _: None)
+        fail_client = GitHubClient(
+            urlopen_fn=total_fail_urlopen,
+            sleep_fn=lambda _: None,
+            max_rate_limit_wait=0.0,
+        )
         with self.assertRaises(GitHubRateLimitError):
             fail_client.fetch_top_repositories(["llm"])
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -78,6 +79,24 @@ class Repository:
             archived=self.archived,
         )
 
+    def created_date(self) -> str:
+        """Return YYYY-MM-DD creation date if available."""
+        return self.created_at[:10] if len(self.created_at) >= 10 else ""
+
+    def stars_per_day(self, now: datetime) -> float:
+        """Compute star velocity (stars gained per day since repository creation)."""
+        if not self.created_at:
+            return float(self.stargazers_count)
+        try:
+            created_dt = datetime.fromisoformat(self.created_at.replace("Z", "+00:00"))
+        except ValueError:
+            return float(self.stargazers_count)
+        if created_dt.tzinfo is None:
+            created_dt = created_dt.replace(tzinfo=timezone.utc)
+        current = now.astimezone(timezone.utc) if now.tzinfo else now.replace(tzinfo=timezone.utc)
+        age_days = max((current - created_dt).total_seconds() / 86400.0, 1.0)
+        return self.stargazers_count / age_days
+
 
 @dataclass(frozen=True)
 class PostedEntry:
@@ -96,9 +115,11 @@ class RadarConfig:
 
     topics: tuple[TopicSpec, ...]
     top_n: int = 10
-    lookback_days: int = 30
-    created_within_days: int | None = None
-    min_stars: int = 100
+    lookback_days: int = 0
+    created_within_days: int | None = 30
+    fallback_created_days: int | None = 90
+    min_stars: int = 10
+    sort_by: str = "hype"
     per_topic_limit: int = 30
     cooldown_days: int = 30
     include_forks: bool = False

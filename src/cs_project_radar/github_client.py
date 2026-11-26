@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime, timezone
 import json
 import logging
 from pathlib import Path
@@ -32,7 +32,7 @@ def build_search_query(
     *,
     since_date: date | None = None,
     created_since: date | None = None,
-    min_stars: int = 100,
+    min_stars: int = 10,
     include_forks: bool = False,
 ) -> str:
     """Construct a GitHub repository search query string for a topic."""
@@ -50,6 +50,31 @@ def build_search_query(
     return " ".join(parts)
 
 
+def sort_repositories(
+    repos: Sequence[Repository],
+    *,
+    sort_by: str = "hype",
+    now: datetime | None = None,
+) -> list[Repository]:
+    """Sort repositories by hype (stars/day velocity) or raw star count."""
+    items = list(repos)
+    if sort_by == "stars":
+        items.sort(key=lambda r: (-r.stargazers_count, -r.forks_count, r.full_name.lower()))
+        return items
+    if sort_by == "hype":
+        current = now or datetime.now(timezone.utc)
+        items.sort(
+            key=lambda r: (
+                -round(r.stars_per_day(current), 6),
+                -r.stargazers_count,
+                -r.forks_count,
+                r.full_name.lower(),
+            )
+        )
+        return items
+    raise ValueError(f"Unsupported sort_by {sort_by!r}; expected 'hype' or 'stars'.")
+
+
 class GitHubClient:
     """Client for querying top repositories from the GitHub Search API."""
 
@@ -59,12 +84,14 @@ class GitHubClient:
         token: str | None = None,
         timeout: float = 15.0,
         max_retries: int = 2,
+        max_rate_limit_wait: float = 65.0,
         sleep_fn: Callable[[float], None] = time.sleep,
         urlopen_fn: Callable[..., Any] = urlopen,
     ) -> None:
         self.token = token
         self.timeout = timeout
         self.max_retries = max_retries
+        self.max_rate_limit_wait = max_rate_limit_wait
         self._sleep = sleep_fn
         self._urlopen = urlopen_fn
 
@@ -78,13 +105,29 @@ class GitHubClient:
             headers["Authorization"] = f"Bearer {self.token}"
         return headers
 
+    def _compute_rate_limit_wait(self, headers: Any) -> float:
+        retry_after_raw = headers.get("Retry-After") if headers else None
+        if retry_after_raw:
+            try:
+                return float(retry_after_raw)
+            except ValueError:
+                pass
+        reset_raw = headers.get("X-RateLimit-Reset") if headers else None
+        if reset_raw:
+            try:
+                reset_ts = float(reset_raw)
+                return max(reset_ts - time.time() + 1.0, 1.0)
+            except ValueError:
+                pass
+        return 0.0
+
     def search_topic(
         self,
         topic: str,
         *,
         since_date: date | None = None,
         created_since: date | None = None,
-        min_stars: int = 100,
+        min_stars: int = 10,
         per_page: int = 30,
         include_forks: bool = False,
     ) -> list[Repository]:
@@ -125,19 +168,21 @@ class GitHubClient:
                     pass
                 headers = exc.headers or {}
                 remaining = headers.get("X-RateLimit-Remaining")
-                retry_after_raw = headers.get("Retry-After")
                 is_rate_limit = exc.code == 429 or (
                     exc.code == 403 and (remaining == "0" or "rate limit" in body.lower())
                 )
                 if is_rate_limit:
-                    retry_after = 0.0
-                    if retry_after_raw:
-                        try:
-                            retry_after = float(retry_after_raw)
-                        except ValueError:
-                            retry_after = 0.0
-                    if attempt < self.max_retries and 0 < retry_after <= 5.0:
-                        self._sleep(retry_after)
+                    wait_seconds = self._compute_rate_limit_wait(headers)
+                    if (
+                        attempt < self.max_retries
+                        and 0 < wait_seconds <= self.max_rate_limit_wait
+                    ):
+                        logger.info(
+                            "GitHub rate limit hit on topic %r; waiting %.1fs before retry.",
+                            topic,
+                            wait_seconds,
+                        )
+                        self._sleep(wait_seconds)
                         continue
                     raise GitHubRateLimitError(
                         f"GitHub API rate limit reached on topic {topic!r} (HTTP {exc.code})."
@@ -169,11 +214,15 @@ class GitHubClient:
         *,
         since_date: date | None = None,
         created_since: date | None = None,
-        min_stars: int = 100,
+        fallback_created_since: date | None = None,
+        min_results_per_topic: int = 0,
+        min_stars: int = 10,
         per_topic_limit: int = 30,
         include_forks: bool = False,
+        sort_by: str = "hype",
+        now: datetime | None = None,
     ) -> dict[str, list[Repository]]:
-        """Fetch, filter, deduplicate, and rank repositories separately for each topic."""
+        """Fetch, filter, widen if needed, and rank repositories separately for each topic."""
         results: dict[str, list[Repository]] = {}
         succeeded_topics = 0
 
@@ -198,17 +247,44 @@ class GitHubClient:
 
             by_id: dict[int, Repository] = {}
             for repo in repos:
-                if repo.archived:
-                    continue
-                if repo.is_fork and not include_forks:
+                if repo.archived or (repo.is_fork and not include_forks):
                     continue
                 by_id[repo.repo_id] = repo
 
-            topic_repos = list(by_id.values())
-            topic_repos.sort(
-                key=lambda r: (-r.stargazers_count, -r.forks_count, r.full_name.lower())
+            if (
+                fallback_created_since is not None
+                and (created_since is None or fallback_created_since < created_since)
+                and len(by_id) < min_results_per_topic
+            ):
+                logger.info(
+                    "Topic %r returned %d repo(s); widening creation window to %s.",
+                    topic,
+                    len(by_id),
+                    fallback_created_since.isoformat(),
+                )
+                if not self.token:
+                    self._sleep(0.4)
+                try:
+                    wider_repos = self.search_topic(
+                        topic,
+                        since_date=since_date,
+                        created_since=fallback_created_since,
+                        min_stars=min_stars,
+                        per_page=per_topic_limit,
+                        include_forks=include_forks,
+                    )
+                    for repo in wider_repos:
+                        if repo.archived or (repo.is_fork and not include_forks):
+                            continue
+                        by_id.setdefault(repo.repo_id, repo)
+                except GitHubRateLimitError as exc:
+                    logger.warning("%s Keeping primary results for topic %r.", exc, topic)
+
+            results[topic] = sort_repositories(
+                list(by_id.values()),
+                sort_by=sort_by,
+                now=now,
             )
-            results[topic] = topic_repos
 
         return results
 
@@ -218,18 +294,26 @@ class GitHubClient:
         *,
         since_date: date | None = None,
         created_since: date | None = None,
-        min_stars: int = 100,
+        fallback_created_since: date | None = None,
+        min_results_per_topic: int = 0,
+        min_stars: int = 10,
         per_topic_limit: int = 30,
         include_forks: bool = False,
+        sort_by: str = "hype",
+        now: datetime | None = None,
     ) -> list[Repository]:
         """Fetch, deduplicate, and rank repositories combined across multiple CS topics."""
         by_topic = self.fetch_repositories_by_topic(
             topics,
             since_date=since_date,
             created_since=created_since,
+            fallback_created_since=fallback_created_since,
+            min_results_per_topic=min_results_per_topic,
             min_stars=min_stars,
             per_topic_limit=per_topic_limit,
             include_forks=include_forks,
+            sort_by=sort_by,
+            now=now,
         )
 
         by_id: dict[int, Repository] = {}
@@ -246,10 +330,7 @@ class GitHubClient:
             repo.with_matched_topics(tuple(sorted(matched_map[repo.repo_id])))
             for repo in by_id.values()
         ]
-        merged.sort(
-            key=lambda r: (-r.stargazers_count, -r.forks_count, r.full_name.lower())
-        )
-        return merged
+        return sort_repositories(merged, sort_by=sort_by, now=now)
 
 
 def load_repositories_from_file(path: Path) -> list[Repository]:

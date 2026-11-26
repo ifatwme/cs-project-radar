@@ -15,6 +15,12 @@ class TopicSpec:
     slug: str
     label: str
     thread_id: int | None = None
+    query_topics: tuple[str, ...] = ()
+
+    @property
+    def effective_query_topics(self) -> tuple[str, ...]:
+        """GitHub topic tags to query for this topic."""
+        return self.query_topics or (self.slug,)
 
 
 @dataclass(frozen=True)
@@ -120,9 +126,10 @@ class RadarConfig:
     fallback_created_days: int | None = 90
     min_stars: int = 10
     sort_by: str = "hype"
-    per_topic_limit: int = 30
+    per_topic_limit: int = 40
     cooldown_days: int = 30
     include_forks: bool = False
+    hands_on_only: bool = True
     history_path: Path = Path("data/posted_history.json")
     use_history: bool = True
     per_topic_mode: bool = True

@@ -1,0 +1,43 @@
+services:
+  radar-scheduler:
+    build:
+      context: .
+      target: scheduler
+    image: cs-project-radar:scheduler
+    container_name: cs-project-radar-scheduler
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      RADAR_SCHEDULE_UTC: ${RADAR_SCHEDULE_UTC:-09:00}
+      RADAR_RUN_ON_START: ${RADAR_RUN_ON_START:-false}
+      RADAR_INTERVAL_HOURS: ${RADAR_INTERVAL_HOURS:-}
+    volumes:
+      - ./config:/app/config:ro
+      - ./data:/app/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  radar-once:
+    profiles: ["manual"]
+    build:
+      context: .
+      target: cli
+    image: cs-project-radar:cli
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./config:/app/config:ro
+      - ./data:/app/data
+
+  radar-tests:
+    profiles: ["test"]
+    build:
+      context: .
+      target: test
+    image: cs-project-radar:test

@@ -48,9 +48,10 @@ class _StubGitHubClient:
         return list(self.repos)
 
     def fetch_repositories_by_topic(self, topics, *args, **kwargs) -> dict[str, list[Repository]]:
+        slugs = [t.slug if isinstance(t, TopicSpec) else t for t in topics]
         if self.by_topic:
-            return {t: list(self.by_topic.get(t, [])) for t in topics}
-        return {t: list(self.repos) for t in topics}
+            return {s: list(self.by_topic.get(s, [])) for s in slugs}
+        return {s: list(self.repos) for s in slugs}
 
 
 class _StubTelegramClient:

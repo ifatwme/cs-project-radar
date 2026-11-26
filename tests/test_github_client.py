@@ -15,10 +15,11 @@ from cs_project_radar.github_client import (
     GitHubClient,
     GitHubRateLimitError,
     build_search_query,
+    is_hands_on_project,
     load_repositories_from_file,
     sort_repositories,
 )
-from cs_project_radar.models import Repository
+from cs_project_radar.models import Repository, TopicSpec
 
 
 class _FakeHTTPResponse:
@@ -163,6 +164,62 @@ class TestGitHubClient(unittest.TestCase):
             [r.full_name for r in by_topic["compilers"]],
             ["org/new-compiler", "org/older-compiler"],
         )
+
+    def test_is_hands_on_project_and_multi_query_topics(self) -> None:
+        code_repo = Repository.from_github_item(
+            _make_item(1, "org/agent-runner", 500)
+        )
+        self.assertTrue(is_hands_on_project(code_repo))
+
+        no_lang = Repository.from_github_item(
+            {**_make_item(2, "org/tools", 500), "language": None}
+        )
+        md_repo = Repository.from_github_item(
+            {**_make_item(3, "org/notes", 500), "language": "Markdown"}
+        )
+        awesome_repo = Repository.from_github_item(
+            _make_item(4, "org/awesome-ai-tools", 500)
+        )
+        roadmap_repo = Repository.from_github_item(
+            _make_item(5, "org/ml-roadmap-2027", 500)
+        )
+        handbook_repo = Repository.from_github_item(
+            _make_item(6, "org/data-handbook", 500)
+        )
+        curated_desc = Repository.from_github_item(
+            {**_make_item(7, "org/ai-hub", 500), "description": "A curated list of ML papers"}
+        )
+        awesome_tag = Repository.from_github_item(
+            {**_make_item(8, "org/ml-index", 500), "topics": ["awesome-list"]}
+        )
+
+        for non_code in (no_lang, md_repo, awesome_repo, roadmap_repo, handbook_repo, curated_desc, awesome_tag):
+            self.assertFalse(is_hands_on_project(non_code), msg=non_code.full_name)
+
+        def fake_urlopen(request, timeout=15.0):
+            q = parse_qs(urlparse(request.full_url).query)["q"][0]
+            if "topic:mlops" in q:
+                return _FakeHTTPResponse(
+                    {
+                        "items": [
+                            _make_item(10, "org/awesome-mlops", 900),
+                            _make_item(11, "org/mlops-runner", 400),
+                        ]
+                    }
+                )
+            return _FakeHTTPResponse({"items": [_make_item(12, "org/dl-trainer", 700)]})
+
+        spec = TopicSpec(slug="mlops", label="MLOps & Deep Learning", query_topics=("mlops", "deep-learning"))
+        client = GitHubClient(urlopen_fn=fake_urlopen, sleep_fn=lambda _: None)
+        filtered = client.fetch_repositories_by_topic([spec], hands_on_only=True)
+        self.assertEqual(
+            [r.full_name for r in filtered["mlops"]],
+            ["org/dl-trainer", "org/mlops-runner"],
+        )
+        self.assertEqual(filtered["mlops"][0].matched_topics, ("mlops",))
+
+        unfiltered = client.fetch_repositories_by_topic([spec], hands_on_only=False)
+        self.assertEqual(len(unfiltered["mlops"]), 3)
 
     def test_rate_limit_partial_vs_total_failure(self) -> None:
         def rate_limit_error(url: str) -> HTTPError:

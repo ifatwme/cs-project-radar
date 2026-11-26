@@ -17,18 +17,30 @@ VALID_SORT_MODES = ("hype", "stars")
 DEFAULT_TOPICS = (
     TopicSpec("machine-learning", "Machine Learning"),
     TopicSpec("llm", "LLM"),
+    TopicSpec("ai-agents", "AI Agents"),
+    TopicSpec("computer-vision", "Computer Vision"),
+    TopicSpec("mlops", "MLOps & Deep Learning", query_topics=("mlops", "deep-learning")),
+    TopicSpec("data-science", "Data Science", query_topics=("data-science", "data-analysis")),
+    TopicSpec("data-engineering", "Data Engineering", query_topics=("data-engineering", "data-pipeline")),
+    TopicSpec("software-engineering", "Software Engineering", query_topics=("software-engineering", "backend")),
+    TopicSpec("developer-tools", "Developer Tools"),
+    TopicSpec("devops", "DevOps & Cloud", query_topics=("devops", "kubernetes")),
     TopicSpec("distributed-systems", "Distributed Systems"),
     TopicSpec("database", "Databases"),
     TopicSpec("cybersecurity", "Cybersecurity"),
     TopicSpec("compilers", "Compilers"),
     TopicSpec("operating-system", "Operating Systems"),
     TopicSpec("algorithms", "Algorithms"),
+    TopicSpec("robotics", "Robotics & Embodied AI"),
+    TopicSpec("self-hosted", "Self-Hosted Apps"),
 )
 
 _ACRONYM_LABELS = {
     "llm": "LLM",
     "ai": "AI",
     "ml": "ML",
+    "mlops": "MLOps",
+    "devops": "DevOps",
     "nlp": "NLP",
     "os": "OS",
     "db": "DB",
@@ -76,6 +88,17 @@ def load_dotenv(path: Path) -> dict[str, str]:
     return parsed
 
 
+def _dedupe_strings(items: Sequence[str]) -> tuple[str, ...]:
+    seen: set[str] = set()
+    result: list[str] = []
+    for item in items:
+        cleaned = item.strip()
+        if cleaned and cleaned not in seen:
+            seen.add(cleaned)
+            result.append(cleaned)
+    return tuple(result)
+
+
 def _dedupe_topic_specs(items: Sequence[TopicSpec]) -> list[TopicSpec]:
     seen: set[str] = set()
     result: list[TopicSpec] = []
@@ -84,7 +107,15 @@ def _dedupe_topic_specs(items: Sequence[TopicSpec]) -> list[TopicSpec]:
         if slug and slug not in seen:
             seen.add(slug)
             label = item.label.strip() or default_topic_label(slug)
-            result.append(TopicSpec(slug=slug, label=label, thread_id=item.thread_id))
+            query_topics = _dedupe_strings(item.query_topics)
+            result.append(
+                TopicSpec(
+                    slug=slug,
+                    label=label,
+                    thread_id=item.thread_id,
+                    query_topics=query_topics,
+                )
+            )
     return result
 
 
@@ -107,7 +138,20 @@ def load_topics_file(path: Path) -> list[TopicSpec]:
             label = str(entry.get("label") or "").strip() or default_topic_label(slug)
             raw_thread = entry.get("thread_id")
             thread_id = int(raw_thread) if raw_thread is not None else None
-            specs.append(TopicSpec(slug=slug, label=label, thread_id=thread_id))
+            raw_query_topics = entry.get("query_topics") or []
+            if not isinstance(raw_query_topics, list):
+                raise ValueError(
+                    f"Topics file {path} 'query_topics' for {slug!r} must be a list of strings."
+                )
+            query_topics = _dedupe_strings([str(q) for q in raw_query_topics])
+            specs.append(
+                TopicSpec(
+                    slug=slug,
+                    label=label,
+                    thread_id=thread_id,
+                    query_topics=query_topics,
+                )
+            )
         else:
             raise ValueError(
                 f"Topics file {path} entries must be strings or objects with 'slug', got {type(entry).__name__}."
@@ -129,11 +173,23 @@ def _env_int(name: str) -> int | None:
         raise ValueError(f"Environment variable {name} must be an integer, got {raw!r}.") from exc
 
 
+def _env_bool(name: str) -> bool | None:
+    raw = os.environ.get(name, "").strip().lower()
+    if not raw:
+        return None
+    if raw in ("1", "true", "yes", "on"):
+        return True
+    if raw in ("0", "false", "no", "off"):
+        return False
+    raise ValueError(f"Environment variable {name} must be a boolean, got {raw!r}.")
+
+
 def build_config(
     *,
     env_file: Path | None = Path(".env"),
     topics_file: Path | None = None,
     cli_topics: Sequence[str] | None = None,
+    topic_filter: Sequence[str] | None = None,
     top_n: int | None = None,
     lookback_days: int | None = None,
     created_within_days: int | None = None,
@@ -143,6 +199,7 @@ def build_config(
     per_topic_limit: int | None = None,
     cooldown_days: int | None = None,
     include_forks: bool = False,
+    hands_on_only: bool | None = None,
     history_path: Path | None = None,
     use_history: bool = True,
     per_topic_mode: bool = True,
@@ -177,6 +234,14 @@ def build_config(
     else:
         resolved_topics = list(DEFAULT_TOPICS)
 
+    if topic_filter:
+        wanted = _dedupe_strings(topic_filter)
+        by_slug = {t.slug: t for t in resolved_topics}
+        unknown = [slug for slug in wanted if slug not in by_slug]
+        if unknown:
+            raise ValueError(f"Unknown topic slug(s) in topic filter: {', '.join(unknown)}.")
+        resolved_topics = [by_slug[slug] for slug in wanted]
+
     env_top_n = _env_int("RADAR_TOP_N")
     env_general_top_n = _env_int("RADAR_GENERAL_TOP_N")
     env_lookback = _env_int("RADAR_LOOKBACK_DAYS")
@@ -185,6 +250,7 @@ def build_config(
     env_min_stars = _env_int("RADAR_MIN_STARS")
     env_per_topic = _env_int("RADAR_PER_TOPIC_LIMIT")
     env_cooldown = _env_int("RADAR_COOLDOWN_DAYS")
+    env_hands_on = _env_bool("RADAR_HANDS_ON_ONLY")
 
     resolved_top_n = top_n if top_n is not None else (env_top_n if env_top_n is not None else 10)
     resolved_general_top_n = (
@@ -220,12 +286,17 @@ def build_config(
     resolved_per_topic = (
         per_topic_limit
         if per_topic_limit is not None
-        else (env_per_topic if env_per_topic is not None else 30)
+        else (env_per_topic if env_per_topic is not None else 40)
     )
     resolved_cooldown = (
         cooldown_days
         if cooldown_days is not None
         else (env_cooldown if env_cooldown is not None else 30)
+    )
+    resolved_hands_on = (
+        hands_on_only
+        if hands_on_only is not None
+        else (env_hands_on if env_hands_on is not None else True)
     )
 
     if not resolved_topics:
@@ -273,6 +344,7 @@ def build_config(
         per_topic_limit=resolved_per_topic,
         cooldown_days=resolved_cooldown,
         include_forks=include_forks,
+        hands_on_only=resolved_hands_on,
         history_path=resolved_history,
         use_history=use_history,
         per_topic_mode=per_topic_mode,

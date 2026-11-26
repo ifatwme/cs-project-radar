@@ -2,13 +2,23 @@
   "version": 1,
   "chat_id": "-1005842017947",
   "threads": {
+    "ai-agents": 30,
     "algorithms": 17,
     "compilers": 13,
+    "computer-vision": 32,
     "cybersecurity": 11,
+    "data-engineering": 38,
+    "data-science": 36,
     "database": 9,
+    "developer-tools": 42,
+    "devops": 44,
     "distributed-systems": 7,
     "llm": 5,
     "machine-learning": 3,
-    "operating-system": 15
+    "mlops": 34,
+    "operating-system": 15,
+    "robotics": 46,
+    "self-hosted": 48,
+    "software-engineering": 40
   }
 }

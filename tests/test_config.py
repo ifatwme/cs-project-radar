@@ -45,7 +45,12 @@ class TestConfig(unittest.TestCase):
                     {
                         "topics": [
                             " llm ",
-                            {"slug": "database", "label": "Databases", "thread_id": 17},
+                            {
+                                "slug": "database",
+                                "label": "Databases",
+                                "thread_id": 17,
+                                "query_topics": ["database", "sql-engine"],
+                            },
                             "llm",
                             {"slug": "operating-system"},
                         ]
@@ -57,10 +62,44 @@ class TestConfig(unittest.TestCase):
                 load_topics_file(topics_path),
                 [
                     TopicSpec(slug="llm", label="LLM"),
-                    TopicSpec(slug="database", label="Databases", thread_id=17),
+                    TopicSpec(
+                        slug="database",
+                        label="Databases",
+                        thread_id=17,
+                        query_topics=("database", "sql-engine"),
+                    ),
                     TopicSpec(slug="operating-system", label="Operating System"),
                 ],
             )
+
+    def test_topic_filter_and_hands_on_only_env(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            topics_path = tmp / "topics.json"
+            topics_path.write_text(
+                json.dumps(
+                    {
+                        "topics": [
+                            {"slug": "mlops", "label": "MLOps & Deep Learning", "query_topics": ["mlops", "deep-learning"]},
+                            {"slug": "robotics", "label": "Robotics & Embodied AI"},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with patch.dict(os.environ, {"RADAR_HANDS_ON_ONLY": "false"}, clear=True):
+                cfg = build_config(
+                    env_file=None,
+                    topics_file=topics_path,
+                    topic_filter=["mlops"],
+                )
+                self.assertEqual(len(cfg.topics), 1)
+                self.assertEqual(cfg.topics[0].label, "MLOps & Deep Learning")
+                self.assertEqual(cfg.topics[0].effective_query_topics, ("mlops", "deep-learning"))
+                self.assertFalse(cfg.hands_on_only)
+
+                with self.assertRaises(ValueError):
+                    build_config(env_file=None, topics_file=topics_path, topic_filter=["nonexistent"])
 
     def test_build_config_precedence_and_validation(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

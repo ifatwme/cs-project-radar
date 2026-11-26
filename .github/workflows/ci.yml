@@ -19,3 +19,6 @@ jobs:
 
       - name: Run unit tests
         run: PYTHONPATH=src python -m unittest discover -s tests -v
+
+      - name: Validate Docker Compose configuration
+        run: docker compose --profile manual --profile test config --quiet

@@ -2,11 +2,21 @@
   "topics": [
     {"slug": "machine-learning", "label": "Machine Learning"},
     {"slug": "llm", "label": "LLM"},
+    {"slug": "ai-agents", "label": "AI Agents"},
+    {"slug": "computer-vision", "label": "Computer Vision"},
+    {"slug": "mlops", "label": "MLOps & Deep Learning", "query_topics": ["mlops", "deep-learning"]},
+    {"slug": "data-science", "label": "Data Science", "query_topics": ["data-science", "data-analysis"]},
+    {"slug": "data-engineering", "label": "Data Engineering", "query_topics": ["data-engineering", "data-pipeline"]},
+    {"slug": "software-engineering", "label": "Software Engineering", "query_topics": ["software-engineering", "backend"]},
+    {"slug": "developer-tools", "label": "Developer Tools"},
+    {"slug": "devops", "label": "DevOps & Cloud", "query_topics": ["devops", "kubernetes"]},
     {"slug": "distributed-systems", "label": "Distributed Systems"},
     {"slug": "database", "label": "Databases"},
     {"slug": "cybersecurity", "label": "Cybersecurity"},
     {"slug": "compilers", "label": "Compilers"},
     {"slug": "operating-system", "label": "Operating Systems"},
-    {"slug": "algorithms", "label": "Algorithms"}
+    {"slug": "algorithms", "label": "Algorithms"},
+    {"slug": "robotics", "label": "Robotics & Embodied AI"},
+    {"slug": "self-hosted", "label": "Self-Hosted Apps"}
   ]
 }

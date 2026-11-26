@@ -12,11 +12,54 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from .models import Repository
+from .models import Repository, TopicSpec
 
 logger = logging.getLogger(__name__)
 
 GITHUB_SEARCH_URL = "https://api.github.com/search/repositories"
+
+_NON_CODE_LANGUAGES = {"markdown", "tex", "roff", "text"}
+_NON_CODE_NAME_SUBSTRINGS = (
+    "roadmap",
+    "handbook",
+    "cheatsheet",
+    "cheat-sheet",
+    "interview",
+    "study-notes",
+    "lecture-notes",
+    "course-notes",
+    "reading-list",
+    "paper-list",
+    "papers-list",
+    "awesome-list",
+    "free-programming-books",
+)
+_NON_CODE_NAME_SUFFIXES = (
+    "-resources",
+    "-books",
+    "-notes",
+    "-papers",
+    "-tutorial",
+    "-tutorials",
+    "-course",
+    "-courses",
+)
+_NON_CODE_TOPICS = {
+    "awesome",
+    "awesome-list",
+    "roadmap",
+    "interview-preparation",
+    "interview-questions",
+    "cheatsheet",
+    "reading-list",
+    "curated-list",
+}
+_NON_CODE_DESC_PREFIXES = (
+    "a curated list of",
+    "curated list of",
+    "collection of papers",
+    "awesome list of",
+)
 
 
 class GitHubAPIError(RuntimeError):
@@ -25,6 +68,31 @@ class GitHubAPIError(RuntimeError):
 
 class GitHubRateLimitError(GitHubAPIError):
     """Raised when GitHub API rate limits prevent completing the query."""
+
+
+def is_hands_on_project(repo: Repository) -> bool:
+    """Return True if a repository looks like a hands-on code project rather than a list/guide."""
+    if not repo.language or repo.language.strip().lower() in _NON_CODE_LANGUAGES:
+        return False
+
+    short_name = repo.full_name.rsplit("/", 1)[-1].strip().lower()
+    if (
+        short_name == "awesome"
+        or short_name.startswith("awesome-")
+        or short_name.startswith("awesome_")
+        or any(part in short_name for part in _NON_CODE_NAME_SUBSTRINGS)
+        or any(short_name.endswith(suffix) for suffix in _NON_CODE_NAME_SUFFIXES)
+    ):
+        return False
+
+    if any(tag.strip().lower() in _NON_CODE_TOPICS for tag in repo.topics):
+        return False
+
+    desc_lower = repo.description.strip().lower()
+    if any(desc_lower.startswith(prefix) for prefix in _NON_CODE_DESC_PREFIXES):
+        return False
+
+    return True
 
 
 def build_search_query(
@@ -73,6 +141,17 @@ def sort_repositories(
         )
         return items
     raise ValueError(f"Unsupported sort_by {sort_by!r}; expected 'hype' or 'stars'.")
+
+
+def _normalize_topic_specs(topics: Sequence[TopicSpec | str]) -> list[TopicSpec]:
+    specs: list[TopicSpec] = []
+    for item in topics:
+        if isinstance(item, TopicSpec):
+            specs.append(item)
+        else:
+            slug = str(item).strip()
+            specs.append(TopicSpec(slug=slug, label=slug))
+    return specs
 
 
 class GitHubClient:
@@ -128,8 +207,9 @@ class GitHubClient:
         since_date: date | None = None,
         created_since: date | None = None,
         min_stars: int = 10,
-        per_page: int = 30,
+        per_page: int = 40,
         include_forks: bool = False,
+        matched_topic: str | None = None,
     ) -> list[Repository]:
         """Query GitHub Search API for a single topic sorted by stars descending."""
         query = build_search_query(
@@ -148,6 +228,7 @@ class GitHubClient:
             }
         )
         url = f"{GITHUB_SEARCH_URL}?{params}"
+        resolved_match = matched_topic or topic
 
         last_error: Exception | None = None
         for attempt in range(self.max_retries + 1):
@@ -157,7 +238,7 @@ class GitHubClient:
                     payload = json.loads(resp.read().decode("utf-8"))
                 items = payload.get("items") or []
                 return [
-                    Repository.from_github_item(item, matched_topic=topic)
+                    Repository.from_github_item(item, matched_topic=resolved_match)
                     for item in items
                 ]
             except HTTPError as exc:
@@ -208,35 +289,73 @@ class GitHubClient:
             f"Failed to query GitHub API for topic {topic!r}: {last_error}"
         )
 
+    def _collect_for_spec(
+        self,
+        spec: TopicSpec,
+        *,
+        since_date: date | None,
+        created_since: date | None,
+        min_stars: int,
+        per_topic_limit: int,
+        include_forks: bool,
+        hands_on_only: bool,
+        first_request_done: bool,
+    ) -> tuple[dict[int, Repository], bool]:
+        by_id: dict[int, Repository] = {}
+        made_request = first_request_done
+        for query_tag in spec.effective_query_topics:
+            if made_request and not self.token:
+                self._sleep(0.4)
+            repos = self.search_topic(
+                query_tag,
+                since_date=since_date,
+                created_since=created_since,
+                min_stars=min_stars,
+                per_page=per_topic_limit,
+                include_forks=include_forks,
+                matched_topic=spec.slug,
+            )
+            made_request = True
+            for repo in repos:
+                if repo.archived or (repo.is_fork and not include_forks):
+                    continue
+                if hands_on_only and not is_hands_on_project(repo):
+                    continue
+                by_id.setdefault(repo.repo_id, repo)
+        return by_id, made_request
+
     def fetch_repositories_by_topic(
         self,
-        topics: Sequence[str],
+        topics: Sequence[TopicSpec | str],
         *,
         since_date: date | None = None,
         created_since: date | None = None,
         fallback_created_since: date | None = None,
         min_results_per_topic: int = 0,
         min_stars: int = 10,
-        per_topic_limit: int = 30,
+        per_topic_limit: int = 40,
         include_forks: bool = False,
+        hands_on_only: bool = True,
         sort_by: str = "hype",
         now: datetime | None = None,
     ) -> dict[str, list[Repository]]:
         """Fetch, filter, widen if needed, and rank repositories separately for each topic."""
+        specs = _normalize_topic_specs(topics)
         results: dict[str, list[Repository]] = {}
         succeeded_topics = 0
+        made_request = False
 
-        for idx, topic in enumerate(topics):
-            if idx > 0 and not self.token:
-                self._sleep(0.4)
+        for spec in specs:
             try:
-                repos = self.search_topic(
-                    topic,
+                by_id, made_request = self._collect_for_spec(
+                    spec,
                     since_date=since_date,
                     created_since=created_since,
                     min_stars=min_stars,
-                    per_page=per_topic_limit,
+                    per_topic_limit=per_topic_limit,
                     include_forks=include_forks,
+                    hands_on_only=hands_on_only,
+                    first_request_done=made_request,
                 )
                 succeeded_topics += 1
             except GitHubRateLimitError as exc:
@@ -245,12 +364,6 @@ class GitHubClient:
                     break
                 raise
 
-            by_id: dict[int, Repository] = {}
-            for repo in repos:
-                if repo.archived or (repo.is_fork and not include_forks):
-                    continue
-                by_id[repo.repo_id] = repo
-
             if (
                 fallback_created_since is not None
                 and (created_since is None or fallback_created_since < created_since)
@@ -258,29 +371,27 @@ class GitHubClient:
             ):
                 logger.info(
                     "Topic %r returned %d repo(s); widening creation window to %s.",
-                    topic,
+                    spec.slug,
                     len(by_id),
                     fallback_created_since.isoformat(),
                 )
-                if not self.token:
-                    self._sleep(0.4)
                 try:
-                    wider_repos = self.search_topic(
-                        topic,
+                    wider_by_id, made_request = self._collect_for_spec(
+                        spec,
                         since_date=since_date,
                         created_since=fallback_created_since,
                         min_stars=min_stars,
-                        per_page=per_topic_limit,
+                        per_topic_limit=per_topic_limit,
                         include_forks=include_forks,
+                        hands_on_only=hands_on_only,
+                        first_request_done=made_request,
                     )
-                    for repo in wider_repos:
-                        if repo.archived or (repo.is_fork and not include_forks):
-                            continue
-                        by_id.setdefault(repo.repo_id, repo)
+                    for repo_id, repo in wider_by_id.items():
+                        by_id.setdefault(repo_id, repo)
                 except GitHubRateLimitError as exc:
-                    logger.warning("%s Keeping primary results for topic %r.", exc, topic)
+                    logger.warning("%s Keeping primary results for topic %r.", exc, spec.slug)
 
-            results[topic] = sort_repositories(
+            results[spec.slug] = sort_repositories(
                 list(by_id.values()),
                 sort_by=sort_by,
                 now=now,
@@ -290,15 +401,16 @@ class GitHubClient:
 
     def fetch_top_repositories(
         self,
-        topics: Sequence[str],
+        topics: Sequence[TopicSpec | str],
         *,
         since_date: date | None = None,
         created_since: date | None = None,
         fallback_created_since: date | None = None,
         min_results_per_topic: int = 0,
         min_stars: int = 10,
-        per_topic_limit: int = 30,
+        per_topic_limit: int = 40,
         include_forks: bool = False,
+        hands_on_only: bool = True,
         sort_by: str = "hype",
         now: datetime | None = None,
     ) -> list[Repository]:
@@ -312,6 +424,7 @@ class GitHubClient:
             min_stars=min_stars,
             per_topic_limit=per_topic_limit,
             include_forks=include_forks,
+            hands_on_only=hands_on_only,
             sort_by=sort_by,
             now=now,
         )

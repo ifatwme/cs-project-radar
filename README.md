@@ -5,7 +5,8 @@ Automated GitHub repository radar that discovers top Computer Science open-sourc
 ## Features
 
 - **Newly Created & Hyped Discovery**: Searches for repositories **created within the last 30 days** (`--created-within-days 30`, automatically widening to `90` days for niche topics if fewer than 10 repos exist) and ranks them by **star velocity** (`🔥 stars/day`) so fresh breakout projects rise above old incumbents.
-- **General Topic Top 20 + Per-Topic Top 10 Digests**: By default, posts the Top 20 overall newly hyped repositories across all configured CS topics into your forum group's **General** topic, and posts each CS topic's Top 10 (`Machine Learning`, `LLM`, `Distributed Systems`, `Databases`, `Cybersecurity`, `Compilers`, `Operating Systems`, `Algorithms`) into its own Telegram forum thread.
+- **Hands-On Code Filter**: Automatically excludes awesome-lists, roadmaps, handbooks, interview prep repos, and markdown-only repositories (`--include-non-code` disables) so every topic stays focused on real, buildable software projects.
+- **General Topic Top 20 + 18 CS & Engineering Topics**: By default, posts the Top 20 overall newly hyped repositories across all configured topics into your forum group's **General** topic, and posts Top 10 digests into dedicated forum threads for 18 hands-on topics (`Machine Learning`, `LLM`, `AI Agents`, `Computer Vision`, `MLOps & Deep Learning`, `Data Science`, `Data Engineering`, `Software Engineering`, `Developer Tools`, `DevOps & Cloud`, `Distributed Systems`, `Databases`, `Cybersecurity`, `Compilers`, `Operating Systems`, `Algorithms`, `Robotics & Embodied AI`, `Self-Hosted Apps`).
 - **Auto-Managed Telegram Forum Topics**: Automatically creates missing forum topics via `createForumTopic` and persists `slug -> message_thread_id` in `data/forum_topics.json` so subsequent runs post cleanly into the same threads.
 - **Cross-Topic & Historical Deduplication**: Avoids repeating the same repository across topics in the same run and tracks posted repos in `data/posted_history.json` (by both `full_name` and `repo_id`) with a configurable cooldown window (`--cooldown-days`, default `30`).
 - **Zero Third-Party Runtime Dependencies**: Pure Python 3.11+ standard library—works cleanly locally and in GitHub Actions without `pip install`.
@@ -33,7 +34,11 @@ cs-project-radar/
 │   ├── models.py              # Dataclasses
 │   └── telegram_client.py     # Telegram Bot API client (sendMessage / createForumTopic)
 ├── tests/                     # Unit tests (mocked HTTP, offline safe)
+├── .dockerignore
 ├── .env.example
+├── Dockerfile                 # Multi-stage targets: cli, scheduler, test
+├── Makefile                   # Convenience shortcuts for Docker workflows
+├── docker-compose.yml         # Services: radar-scheduler, radar-once, radar-tests
 └── pyproject.toml
 ```
 
@@ -76,6 +81,8 @@ Useful CLI flags:
 - `--no-general` — Disable posting to the **General** topic.
 - `--combined` — Send a single combined Top N digest across all topics instead of General + per-topic forum threads.
 - `--topics "llm,compilers,database"` — Override `config/topics.json`.
+- `--topic-filter "ai-agents,data-science,data-engineering"` — Run only a subset of slugs from `config/topics.json` while keeping their forum labels and multi-tag `query_topics`.
+- `--include-non-code` — Include awesome-lists, roadmaps, handbooks, and markdown-only repos.
 - `--created-within-days 30` — Primary discovery window for newly created repositories (default: `30`; `0` disables).
 - `--fallback-created-days 90` — Wider creation window used automatically if a niche topic has fewer than `--top` repos (default: `90`; `0` disables).
 - `--sort hype` — Ranking mode: `hype` (stars/day velocity, default) or `stars` (total stars).
@@ -87,7 +94,35 @@ Useful CLI flags:
 - `--no-history` — Ignore and skip updating `data/posted_history.json`.
 - `--mock-input path/to/repos.json` — Test formatting/filtering offline using a sample GitHub Search JSON file.
 
-## 3. GitHub Actions Automation
+## 3. Docker & Docker Compose (Containerized Deployment)
+
+The repository is containerized with a multi-stage, non-root [Dockerfile](Dockerfile) (`cli`, `scheduler`, and `test` targets) and [docker-compose.yml](docker-compose.yml):
+
+- **`radar-scheduler`** (default): long-running daily scheduler container (`RADAR_SCHEDULE_UTC=09:00`, optional `RADAR_INTERVAL_HOURS`, `RADAR_RUN_ON_START=false`) with a Docker `HEALTHCHECK`.
+- **`radar-once`** (`manual` profile): one-shot CLI container for ad-hoc runs or `--dry-run`.
+- **`radar-tests`** (`test` profile): runs the offline unit test suite inside a container.
+
+Both `./config` (read-only) and `./data` (`posted_history.json` and `forum_topics.json`) are bind-mounted into the containers so state persists across restarts and `.env` is never baked into the image.
+
+```bash
+# Start the background daily scheduler container
+docker compose up -d --build
+
+# View scheduler logs or container health
+docker compose logs -f radar-scheduler
+docker compose ps
+
+# Run a one-shot dry run or live post using the CLI container
+docker compose --profile manual run --rm radar-once --dry-run
+docker compose --profile manual run --rm radar-once --general-only --verbose
+
+# Run unit tests inside the test container
+docker compose --profile test run --rm radar-tests
+```
+
+Equivalent `Makefile` shortcuts are available (`make up`, `make down`, `make logs`, `make dry-run`, `make run`, `make test`).
+
+## 4. GitHub Actions Automation
 
 1. In your GitHub repository, open **Settings -> Secrets and variables -> Actions** and add:
    - `TELEGRAM_BOT_TOKEN`

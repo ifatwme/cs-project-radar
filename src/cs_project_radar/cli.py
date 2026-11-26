@@ -16,6 +16,7 @@ from .forum_topics import ForumTopicStore
 from .github_client import (
     GitHubAPIError,
     GitHubClient,
+    is_hands_on_project,
     load_repositories_from_file,
     sort_repositories,
 )
@@ -59,6 +60,12 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         type=str,
         default=None,
         help="Comma-separated GitHub topics (overrides config/topics.json).",
+    )
+    parser.add_argument(
+        "--topic-filter",
+        type=str,
+        default=None,
+        help="Comma-separated subset of topic slugs from config/topics.json to run.",
     )
     parser.add_argument(
         "--topics-file",
@@ -156,6 +163,11 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         "--include-forks",
         action="store_true",
         help="Include forked repositories in search results.",
+    )
+    parser.add_argument(
+        "--include-non-code",
+        action="store_true",
+        help="Include awesome-lists, roadmaps, handbooks, and markdown-only repositories.",
     )
     parser.add_argument(
         "--verbose",
@@ -284,11 +296,13 @@ def _run_combined(
         candidates = load_repositories_from_file(mock_input)
         if not config.include_forks:
             candidates = [r for r in candidates if not r.is_fork]
+        if config.hands_on_only:
+            candidates = [r for r in candidates if is_hands_on_project(r)]
         candidates = sort_repositories(candidates, sort_by=config.sort_by, now=current_time)
     else:
         gh = github_client or GitHubClient(token=config.github_token)
         candidates = gh.fetch_top_repositories(
-            topic_slugs,
+            config.topics,
             since_date=since_date,
             created_since=created_since,
             fallback_created_since=fallback_created_since,
@@ -296,6 +310,7 @@ def _run_combined(
             min_stars=config.min_stars,
             per_topic_limit=config.per_topic_limit,
             include_forks=config.include_forks,
+            hands_on_only=config.hands_on_only,
             sort_by=config.sort_by,
             now=current_time,
         )
@@ -356,6 +371,8 @@ def _run_per_topic(
         mock_repos = load_repositories_from_file(mock_input)
         if not config.include_forks:
             mock_repos = [r for r in mock_repos if not r.is_fork]
+        if config.hands_on_only:
+            mock_repos = [r for r in mock_repos if is_hands_on_project(r)]
         candidates_by_topic = _group_mock_repositories(
             mock_repos,
             config.topics,
@@ -365,7 +382,7 @@ def _run_per_topic(
     else:
         gh = github_client or GitHubClient(token=config.github_token)
         candidates_by_topic = gh.fetch_repositories_by_topic(
-            topic_slugs,
+            config.topics,
             since_date=since_date,
             created_since=created_since,
             fallback_created_since=fallback_created_since,
@@ -373,6 +390,7 @@ def _run_per_topic(
             min_stars=config.min_stars,
             per_topic_limit=config.per_topic_limit,
             include_forks=config.include_forks,
+            hands_on_only=config.hands_on_only,
             sort_by=config.sort_by,
             now=current_time,
         )
@@ -585,6 +603,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.topics is not None
         else None
     )
+    topic_filter = (
+        [t.strip() for t in args.topic_filter.split(",") if t.strip()]
+        if args.topic_filter is not None
+        else None
+    )
     general_top_n = 0 if args.no_general else args.general_top
 
     try:
@@ -592,6 +615,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             env_file=args.env_file,
             topics_file=args.topics_file,
             cli_topics=cli_topics,
+            topic_filter=topic_filter,
             top_n=args.top,
             lookback_days=args.lookback_days,
             created_within_days=args.created_within_days,
@@ -601,6 +625,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             per_topic_limit=args.per_topic_limit,
             cooldown_days=args.cooldown_days,
             include_forks=args.include_forks,
+            hands_on_only=False if args.include_non_code else None,
             history_path=args.history_file,
             use_history=not args.no_history,
             per_topic_mode=not args.combined,

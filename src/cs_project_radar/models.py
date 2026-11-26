@@ -105,6 +105,8 @@ class RadarConfig:
     history_path: Path = Path("data/posted_history.json")
     use_history: bool = True
     per_topic_mode: bool = True
+    general_top_n: int = 20
+    general_only: bool = False
     forum_topics_path: Path = Path("data/forum_topics.json")
     auto_create_topics: bool = True
     inter_topic_delay: float = 1.5

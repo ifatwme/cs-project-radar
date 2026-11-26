@@ -1,10 +1,10 @@
 # CS Project Radar
 
-Automated GitHub repository radar that discovers top Computer Science open-source projects across curated CS topics and posts a **Top 10 digest per topic** into dedicated Telegram Forum Topics (or a single combined digest with `--combined`).
+Automated GitHub repository radar that discovers top Computer Science open-source projects across curated CS topics and posts an **overall Top 20 digest to the General topic** plus a **Top 10 digest per CS topic** into dedicated Telegram Forum Topics (or a single combined digest with `--combined`).
 
 ## Features
 
-- **Per-Topic Top 10 Digests**: Fetches and ranks the top repositories separately for each CS topic (`Machine Learning`, `LLM`, `Distributed Systems`, `Databases`, `Cybersecurity`, `Compilers`, `Operating Systems`, `Algorithms`) and posts each topic's Top 10 into its own Telegram forum thread.
+- **General Topic Top 20 + Per-Topic Top 10 Digests**: By default, posts the Top 20 overall repositories across all configured CS topics into your forum group's **General** topic, and posts each CS topic's Top 10 (`Machine Learning`, `LLM`, `Distributed Systems`, `Databases`, `Cybersecurity`, `Compilers`, `Operating Systems`, `Algorithms`) into its own Telegram forum thread.
 - **Auto-Managed Telegram Forum Topics**: Automatically creates missing forum topics via `createForumTopic` and persists `slug -> message_thread_id` in `data/forum_topics.json` so subsequent runs post cleanly into the same threads.
 - **Cross-Topic & Historical Deduplication**: Avoids repeating the same repository across topics in the same run and tracks posted repos in `data/posted_history.json` (by both `full_name` and `repo_id`) with a configurable cooldown window (`--cooldown-days`, default `30`).
 - **Zero Third-Party Runtime Dependencies**: Pure Python 3.11+ standard library—works cleanly locally and in GitHub Actions without `pip install`.
@@ -70,7 +70,10 @@ PYTHONPATH=src python3 -m cs_project_radar
 Useful CLI flags:
 
 - `--top 10` — Number of repositories per topic digest (default: `10`).
-- `--combined` — Send a single combined Top N digest across all topics instead of separate forum topics.
+- `--general-top 20` — Number of top overall CS repositories to post in the **General** topic (default: `20`; `0` disables).
+- `--general-only` — Post only the **General** topic Top N digest and skip per-topic threads.
+- `--no-general` — Disable posting to the **General** topic.
+- `--combined` — Send a single combined Top N digest across all topics instead of General + per-topic forum threads.
 - `--topics "llm,compilers,database"` — Override `config/topics.json`.
 - `--lookback-days 30` — Require recent push activity within the last N days (`0` disables).
 - `--created-within-days 30` — Focus on newer repositories created within the last N days.

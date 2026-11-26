@@ -73,3 +73,29 @@ class TestHistoryStore(unittest.TestCase):
                 [r.full_name for r in store.filter_unposted([renamed, fresh], now=after_cooldown, cooldown_days=0)],
                 ["org/fresh"],
             )
+
+    def test_general_and_topics_scopes_are_isolated_and_persisted(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            history_path = Path(tmpdir) / "posted_history.json"
+            store = HistoryStore.load(history_path)
+            now = datetime(2026, 11, 26, 9, 0, tzinfo=timezone.utc)
+            r1 = _repo(1, "org/top-one", stars=5000)
+
+            store.record_posted([r1], now=now, scope="topics")
+            self.assertEqual(
+                store.filter_unposted([r1], now=now, cooldown_days=30, scope="topics"),
+                [],
+            )
+            self.assertEqual(
+                store.filter_unposted([r1], now=now, cooldown_days=30, scope="general"),
+                [r1],
+            )
+
+            store.record_posted([r1], now=now, scope="general")
+            store.save()
+
+            reloaded = HistoryStore.load(history_path)
+            self.assertIn("org/top-one", reloaded.entries)
+            self.assertIn("org/top-one", reloaded.general_entries)
+            with self.assertRaises(ValueError):
+                reloaded.filter_unposted([r1], now=now, cooldown_days=30, scope="unknown")

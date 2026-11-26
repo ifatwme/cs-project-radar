@@ -561,5 +561,147 @@
       "posted_at": "2026-11-26T11:03:20Z",
       "stars_at_post": 50403
     }
+  },
+  "general_entries": {
+    "affaan-m/ecc": {
+      "repo_id": 1136590548,
+      "full_name": "affaan-m/ECC",
+      "html_url": "https://github.com/affaan-m/ECC",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 310964
+    },
+    "browser-use/browser-use": {
+      "repo_id": 881458615,
+      "full_name": "browser-use/browser-use",
+      "html_url": "https://github.com/browser-use/browser-use",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 122115
+    },
+    "dietrichgebert/ponytail": {
+      "repo_id": 1266797999,
+      "full_name": "DietrichGebert/ponytail",
+      "html_url": "https://github.com/DietrichGebert/ponytail",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 199043
+    },
+    "f/prompts.chat": {
+      "repo_id": 574523116,
+      "full_name": "f/prompts.chat",
+      "html_url": "https://github.com/f/prompts.chat",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 178548
+    },
+    "firecrawl/firecrawl": {
+      "repo_id": 787076358,
+      "full_name": "firecrawl/firecrawl",
+      "html_url": "https://github.com/firecrawl/firecrawl",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 210479
+    },
+    "graphify-labs/graphify": {
+      "repo_id": 1200597263,
+      "full_name": "Graphify-Labs/graphify",
+      "html_url": "https://github.com/Graphify-Labs/graphify",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 153593
+    },
+    "harry0703/moneyprinterturbo": {
+      "repo_id": 770153867,
+      "full_name": "harry0703/MoneyPrinterTurbo",
+      "html_url": "https://github.com/harry0703/MoneyPrinterTurbo",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 145792
+    },
+    "huggingface/transformers": {
+      "repo_id": 155220641,
+      "full_name": "huggingface/transformers",
+      "html_url": "https://github.com/huggingface/transformers",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 169351
+    },
+    "juliusbrussee/caveman": {
+      "repo_id": 1201173969,
+      "full_name": "JuliusBrussee/caveman",
+      "html_url": "https://github.com/JuliusBrussee/caveman",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 122969
+    },
+    "jwasham/coding-interview-university": {
+      "repo_id": 60493101,
+      "full_name": "jwasham/coding-interview-university",
+      "html_url": "https://github.com/jwasham/coding-interview-university",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 365084
+    },
+    "krahets/hello-algo": {
+      "repo_id": 561730219,
+      "full_name": "krahets/hello-algo",
+      "html_url": "https://github.com/krahets/hello-algo",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 132752
+    },
+    "langchain-ai/langchain": {
+      "repo_id": 552661142,
+      "full_name": "langchain-ai/langchain",
+      "html_url": "https://github.com/langchain-ai/langchain",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 150019
+    },
+    "langgenius/dify": {
+      "repo_id": 626805178,
+      "full_name": "langgenius/dify",
+      "html_url": "https://github.com/langgenius/dify",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 161939
+    },
+    "nousresearch/hermes-agent": {
+      "repo_id": 1024554267,
+      "full_name": "NousResearch/hermes-agent",
+      "html_url": "https://github.com/NousResearch/hermes-agent",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 266229
+    },
+    "ollama/ollama": {
+      "repo_id": 658928958,
+      "full_name": "ollama/ollama",
+      "html_url": "https://github.com/ollama/ollama",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 188185
+    },
+    "open-webui/open-webui": {
+      "repo_id": 701547123,
+      "full_name": "open-webui/open-webui",
+      "html_url": "https://github.com/open-webui/open-webui",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 159606
+    },
+    "sherlock-project/sherlock": {
+      "repo_id": 162998479,
+      "full_name": "sherlock-project/sherlock",
+      "html_url": "https://github.com/sherlock-project/sherlock",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 117814
+    },
+    "significant-gravitas/autogpt": {
+      "repo_id": 614765452,
+      "full_name": "Significant-Gravitas/AutoGPT",
+      "html_url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 188201
+    },
+    "tauricresearch/tradingagents": {
+      "repo_id": 909213664,
+      "full_name": "TauricResearch/TradingAgents",
+      "html_url": "https://github.com/TauricResearch/TradingAgents",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 123813
+    },
+    "tensorflow/tensorflow": {
+      "repo_id": 45717250,
+      "full_name": "tensorflow/tensorflow",
+      "html_url": "https://github.com/tensorflow/tensorflow",
+      "posted_at": "2026-11-26T11:07:47Z",
+      "stars_at_post": 201843
+    }
   }
 }

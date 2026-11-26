@@ -116,7 +116,7 @@ class TestCLI(unittest.TestCase):
             self.assertIn("org/repo-2", output)
             self.assertNotIn("org/repo-3", output)
 
-    def test_per_topic_live_creates_forum_topics_dedups_across_topics_and_saves_state(self) -> None:
+    def test_default_run_posts_general_top_n_and_per_topic_forum_threads(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp = Path(tmpdir)
             history_path = tmp / "posted_history.json"
@@ -127,6 +127,7 @@ class TestCLI(unittest.TestCase):
                     TopicSpec("database", "Databases"),
                 ),
                 top_n=2,
+                general_top_n=3,
                 history_path=history_path,
                 forum_topics_path=forum_path,
                 per_topic_mode=True,
@@ -158,16 +159,27 @@ class TestCLI(unittest.TestCase):
             )
             self.assertEqual(rc, 0)
             self.assertEqual(tg.created_topics, ["LLM", "Databases"])
-            self.assertEqual(len(tg.sent_calls), 2)
-            # Topic 1 (thread 101): shared + llm_only
-            self.assertEqual(tg.sent_calls[0][0], 101)
-            self.assertIn("org/repo-1", tg.sent_calls[0][1][0])
-            self.assertIn("org/repo-2", tg.sent_calls[0][1][0])
-            # Topic 2 (thread 102): shared is excluded so db_only_1 + db_only_2 are sent
-            self.assertEqual(tg.sent_calls[1][0], 102)
-            self.assertNotIn("org/repo-1", tg.sent_calls[1][1][0])
-            self.assertIn("org/repo-3", tg.sent_calls[1][1][0])
-            self.assertIn("org/repo-4", tg.sent_calls[1][1][0])
+            self.assertEqual(len(tg.sent_calls), 3)
+
+            # Call 0: General topic (message_thread_id=None) -> top 3 overall
+            self.assertIsNone(tg.sent_calls[0][0])
+            general_msg = tg.sent_calls[0][1][0]
+            self.assertIn("CS Project Radar — General", general_msg)
+            self.assertIn("org/repo-1", general_msg)
+            self.assertIn("org/repo-2", general_msg)
+            self.assertIn("org/repo-3", general_msg)
+            self.assertNotIn("org/repo-4", general_msg)
+
+            # Call 1: Topic 1 (thread 101) -> still eligible in topics scope!
+            self.assertEqual(tg.sent_calls[1][0], 101)
+            self.assertIn("org/repo-1", tg.sent_calls[1][1][0])
+            self.assertIn("org/repo-2", tg.sent_calls[1][1][0])
+
+            # Call 2: Topic 2 (thread 102) -> shared excluded across topics -> db_only_1 + db_only_2
+            self.assertEqual(tg.sent_calls[2][0], 102)
+            self.assertNotIn("org/repo-1", tg.sent_calls[2][1][0])
+            self.assertIn("org/repo-3", tg.sent_calls[2][1][0])
+            self.assertIn("org/repo-4", tg.sent_calls[2][1][0])
 
             forum_store = ForumTopicStore.load(forum_path)
             self.assertEqual(forum_store.threads, {"database": 102, "llm": 101})
@@ -177,6 +189,67 @@ class TestCLI(unittest.TestCase):
                 set(history_store.entries.keys()),
                 {"org/repo-1", "org/repo-2", "org/repo-3", "org/repo-4"},
             )
+            self.assertEqual(
+                set(history_store.general_entries.keys()),
+                {"org/repo-1", "org/repo-2", "org/repo-3"},
+            )
+
+    def test_general_only_skips_forum_topics_and_general_zero_skips_general(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            history_path = tmp / "posted_history.json"
+            forum_path = tmp / "forum_topics.json"
+            gh = _StubGitHubClient(
+                by_topic={
+                    "llm": [_repo(1, 900), _repo(2, 800)],
+                    "database": [_repo(3, 700, topic="database")],
+                }
+            )
+            tg_general_only = _StubTelegramClient(chat_id="-100123")
+            cfg_general_only = RadarConfig(
+                topics=(TopicSpec("llm", "LLM"), TopicSpec("database", "Databases")),
+                top_n=2,
+                general_top_n=2,
+                general_only=True,
+                history_path=history_path,
+                forum_topics_path=forum_path,
+                telegram_bot_token="tok",
+                telegram_chat_id="-100123",
+                inter_topic_delay=0.0,
+            )
+            rc = run_radar(
+                cfg_general_only,
+                github_client=gh,
+                telegram_client=tg_general_only,
+                sleep_fn=lambda _: None,
+            )
+            self.assertEqual(rc, 0)
+            self.assertEqual(tg_general_only.created_topics, [])
+            self.assertEqual(len(tg_general_only.sent_calls), 1)
+            self.assertIsNone(tg_general_only.sent_calls[0][0])
+
+            # Now run with general_top_n=0 -> skips General and only posts to topics
+            tg_no_general = _StubTelegramClient(chat_id="-100123")
+            cfg_no_general = RadarConfig(
+                topics=(TopicSpec("llm", "LLM"),),
+                top_n=2,
+                general_top_n=0,
+                history_path=history_path,
+                forum_topics_path=forum_path,
+                telegram_bot_token="tok",
+                telegram_chat_id="-100123",
+                inter_topic_delay=0.0,
+            )
+            rc2 = run_radar(
+                cfg_no_general,
+                github_client=gh,
+                telegram_client=tg_no_general,
+                sleep_fn=lambda _: None,
+            )
+            self.assertEqual(rc2, 0)
+            self.assertEqual(tg_no_general.created_topics, ["LLM"])
+            self.assertEqual(len(tg_no_general.sent_calls), 1)
+            self.assertEqual(tg_no_general.sent_calls[0][0], 101)
 
     def test_stale_thread_is_recreated_and_retried(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -189,6 +262,7 @@ class TestCLI(unittest.TestCase):
             config = RadarConfig(
                 topics=(TopicSpec("llm", "LLM"),),
                 top_n=1,
+                general_top_n=0,
                 history_path=history_path,
                 forum_topics_path=forum_path,
                 per_topic_mode=True,
@@ -213,6 +287,7 @@ class TestCLI(unittest.TestCase):
             config = RadarConfig(
                 topics=(TopicSpec("llm", "LLM", thread_id=77),),
                 top_n=2,
+                general_top_n=2,
                 history_path=history_path,
                 forum_topics_path=forum_path,
                 per_topic_mode=True,

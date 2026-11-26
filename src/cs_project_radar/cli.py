@@ -25,9 +25,30 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     """Parse CLI arguments."""
     parser = argparse.ArgumentParser(
         prog="cs-project-radar",
-        description="Extract top CS GitHub repositories and push Top 10 digests to Telegram.",
+        description="Extract top CS GitHub repositories and push General Top 20 + per-topic Top 10 digests to Telegram.",
     )
-    parser.add_argument("--top", type=int, default=None, help="Number of repos to post per digest (default: 10).")
+    parser.add_argument(
+        "--top",
+        type=int,
+        default=None,
+        help="Number of repos to post per topic digest (default: 10).",
+    )
+    parser.add_argument(
+        "--general-top",
+        type=int,
+        default=None,
+        help="Number of top overall CS repos to post in the General topic (default: 20, 0 disables).",
+    )
+    parser.add_argument(
+        "--no-general",
+        action="store_true",
+        help="Disable posting the overall Top N digest to the General topic.",
+    )
+    parser.add_argument(
+        "--general-only",
+        action="store_true",
+        help="Only post the overall Top N digest to the General topic and skip per-topic threads.",
+    )
     parser.add_argument(
         "--topics",
         type=str,
@@ -84,7 +105,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--combined",
         action="store_true",
-        help="Send a single combined Top N digest instead of separate Top N digests per topic.",
+        help="Send a single combined Top N digest instead of General + per-topic forum threads.",
     )
     parser.add_argument(
         "--forum-topics-file",
@@ -143,6 +164,27 @@ def _group_mock_repositories(
             first_slug = topics[0].slug
             grouped[first_slug].append(repo.with_matched_topics((first_slug,)))
     return grouped
+
+
+def _merge_candidates_across_topics(
+    candidates_by_topic: dict[str, list[Repository]],
+) -> list[Repository]:
+    by_id: dict[int, Repository] = {}
+    matched_map: dict[int, list[str]] = {}
+    for topic_slug, repos in candidates_by_topic.items():
+        for repo in repos:
+            bucket = matched_map.setdefault(repo.repo_id, [])
+            for mt in repo.matched_topics or (topic_slug,):
+                if mt not in bucket:
+                    bucket.append(mt)
+            by_id[repo.repo_id] = repo
+
+    merged = [
+        repo.with_matched_topics(tuple(sorted(matched_map[repo.repo_id])))
+        for repo in by_id.values()
+    ]
+    merged.sort(key=lambda r: (-r.stargazers_count, -r.forks_count, r.full_name.lower()))
+    return merged
 
 
 def _resolve_telegram_client(
@@ -306,10 +348,64 @@ def _run_per_topic(
         if client is None:
             return 2
         chat_id = client.chat_id
-        forum_store = ForumTopicStore.load(config.forum_topics_path)
+        if not config.general_only:
+            forum_store = ForumTopicStore.load(config.forum_topics_path)
 
     total_posted = 0
     dry_run_sections: list[str] = []
+
+    if config.general_top_n > 0:
+        merged_candidates = _merge_candidates_across_topics(candidates_by_topic)
+        general_eligible = (
+            history.filter_unposted(
+                merged_candidates,
+                now=current_time,
+                cooldown_days=config.cooldown_days,
+                scope="general",
+            )
+            if history is not None
+            else merged_candidates
+        )
+        general_selected = general_eligible[: config.general_top_n]
+        if general_selected:
+            general_messages = format_digest(
+                general_selected,
+                title=f"{config.title} — General",
+                topics=topic_slugs,
+                generated_at=current_time,
+                max_message_length=config.max_message_length,
+                description_max_chars=config.description_max_chars,
+            )
+            if config.dry_run:
+                section = (
+                    f"=== General Topic (Top {len(general_selected)}) ===\n"
+                    + "\n\n".join(general_messages)
+                )
+                dry_run_sections.append(section)
+            else:
+                assert client is not None
+                client.send_digest(general_messages, message_thread_id=None)
+                if history is not None:
+                    history.record_posted(general_selected, now=current_time, scope="general")
+                    history.save()
+                total_posted += len(general_selected)
+                logger.info(
+                    "Posted %d repositories to General topic across %d message(s).",
+                    len(general_selected),
+                    len(general_messages),
+                )
+                if not config.general_only and config.topics and config.inter_topic_delay > 0:
+                    sleep_fn(config.inter_topic_delay)
+        else:
+            logger.info("No eligible repositories found for General topic; skipping.")
+
+    if config.general_only:
+        if config.dry_run:
+            if dry_run_sections:
+                print(("\n\n" + ("=" * 48) + "\n\n").join(dry_run_sections))
+            else:
+                logger.info("No eligible repositories found to post.")
+        return 0
 
     for idx, topic in enumerate(config.topics):
         topic_candidates = candidates_by_topic.get(topic.slug, [])
@@ -318,6 +414,7 @@ def _run_per_topic(
                 topic_candidates,
                 now=current_time,
                 cooldown_days=config.cooldown_days,
+                scope="topics",
             )
         eligible = [r for r in topic_candidates if r.repo_id not in seen_repo_ids]
         selected = eligible[: config.top_n]
@@ -352,7 +449,7 @@ def _run_per_topic(
 
         seen_repo_ids.update(r.repo_id for r in selected)
         if history is not None:
-            history.record_posted(selected, now=current_time)
+            history.record_posted(selected, now=current_time, scope="topics")
             history.save()
 
         total_posted += len(selected)
@@ -437,6 +534,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.topics is not None
         else None
     )
+    general_top_n = 0 if args.no_general else args.general_top
 
     try:
         config = build_config(
@@ -453,6 +551,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             history_path=args.history_file,
             use_history=not args.no_history,
             per_topic_mode=not args.combined,
+            general_top_n=general_top_n,
+            general_only=args.general_only,
             forum_topics_path=args.forum_topics_file,
             auto_create_topics=not args.no_auto_create_topics,
             dry_run=args.dry_run,

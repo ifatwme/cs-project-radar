@@ -71,7 +71,10 @@ class TestConfig(unittest.TestCase):
                 encoding="utf-8",
             )
             env_path = tmp / ".env"
-            env_path.write_text("RADAR_TOP_N=5\nRADAR_TOPICS=llm,algorithms\n", encoding="utf-8")
+            env_path.write_text(
+                "RADAR_TOP_N=5\nRADAR_GENERAL_TOP_N=25\nRADAR_TOPICS=llm,algorithms\n",
+                encoding="utf-8",
+            )
 
             with patch.dict(os.environ, {}, clear=True):
                 cfg = build_config(
@@ -85,6 +88,7 @@ class TestConfig(unittest.TestCase):
                     (TopicSpec(slug="distributed-systems", label="Distributed Systems"),),
                 )
                 self.assertEqual(cfg.top_n, 10)
+                self.assertEqual(cfg.general_top_n, 25)
                 self.assertEqual(cfg.lookback_days, 30)
                 self.assertTrue(cfg.per_topic_mode)
 
@@ -98,9 +102,12 @@ class TestConfig(unittest.TestCase):
                     ),
                 )
                 self.assertEqual(cfg_from_env.top_n, 5)
+                self.assertEqual(cfg_from_env.general_top_n, 25)
 
             with patch.dict(os.environ, {}, clear=True):
                 with self.assertRaises(ValueError):
                     build_config(env_file=None, topics_file=topics_path, top_n=0)
+                with self.assertRaises(ValueError):
+                    build_config(env_file=None, topics_file=topics_path, general_top_n=-1)
                 with self.assertRaises(ValueError):
                     build_config(env_file=None, topics_file=topics_path, min_stars=-1)

@@ -146,6 +146,8 @@ def build_config(
     history_path: Path | None = None,
     use_history: bool = True,
     per_topic_mode: bool = True,
+    general_top_n: int | None = None,
+    general_only: bool = False,
     forum_topics_path: Path | None = None,
     auto_create_topics: bool = True,
     inter_topic_delay: float = 1.5,
@@ -176,6 +178,7 @@ def build_config(
         resolved_topics = list(DEFAULT_TOPICS)
 
     env_top_n = _env_int("RADAR_TOP_N")
+    env_general_top_n = _env_int("RADAR_GENERAL_TOP_N")
     env_lookback = _env_int("RADAR_LOOKBACK_DAYS")
     env_created = _env_int("RADAR_CREATED_WITHIN_DAYS")
     env_min_stars = _env_int("RADAR_MIN_STARS")
@@ -183,6 +186,11 @@ def build_config(
     env_cooldown = _env_int("RADAR_COOLDOWN_DAYS")
 
     resolved_top_n = top_n if top_n is not None else (env_top_n if env_top_n is not None else 10)
+    resolved_general_top_n = (
+        general_top_n
+        if general_top_n is not None
+        else (env_general_top_n if env_general_top_n is not None else 20)
+    )
     resolved_lookback = (
         lookback_days
         if lookback_days is not None
@@ -211,6 +219,8 @@ def build_config(
         raise ValueError("At least one topic must be configured.")
     if resolved_top_n < 1:
         raise ValueError("top_n must be >= 1.")
+    if resolved_general_top_n < 0:
+        raise ValueError("general_top_n must be >= 0.")
     if resolved_lookback < 0:
         raise ValueError("lookback_days must be >= 0.")
     if resolved_created_within is not None and resolved_created_within < 0:
@@ -247,6 +257,8 @@ def build_config(
         history_path=resolved_history,
         use_history=use_history,
         per_topic_mode=per_topic_mode,
+        general_top_n=resolved_general_top_n,
+        general_only=general_only,
         forum_topics_path=resolved_forum_path,
         auto_create_topics=auto_create_topics,
         inter_topic_delay=inter_topic_delay,

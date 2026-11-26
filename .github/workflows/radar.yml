@@ -1,0 +1,61 @@
+name: CS Project Radar
+
+on:
+  schedule:
+    # Daily at 09:00 UTC (use "0 9 * * 1" for weekly on Mondays)
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview digest without posting to Telegram or saving history"
+        required: false
+        default: false
+        type: boolean
+      top_n:
+        description: "Number of repositories to include per topic (optional override)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run CS Project Radar
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_TOP_N: ${{ inputs.top_n }}
+        run: |
+          args=()
+          if [ "${INPUT_DRY_RUN}" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          if [ -n "${INPUT_TOP_N}" ]; then
+            args+=(--top "${INPUT_TOP_N}")
+          fi
+          PYTHONPATH=src python -m cs_project_radar "${args[@]}"
+
+      - name: Commit updated state
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          if ! git diff --quiet data/posted_history.json data/forum_topics.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/posted_history.json data/forum_topics.json
+            git commit -m "chore: update posted history and forum topics [skip ci]"
+            git push
+          fi

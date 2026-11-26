@@ -1,0 +1,12 @@
+{
+  "topics": [
+    {"slug": "machine-learning", "label": "Machine Learning"},
+    {"slug": "llm", "label": "LLM"},
+    {"slug": "distributed-systems", "label": "Distributed Systems"},
+    {"slug": "database", "label": "Databases"},
+    {"slug": "cybersecurity", "label": "Cybersecurity"},
+    {"slug": "compilers", "label": "Compilers"},
+    {"slug": "operating-system", "label": "Operating Systems"},
+    {"slug": "algorithms", "label": "Algorithms"}
+  ]
+}

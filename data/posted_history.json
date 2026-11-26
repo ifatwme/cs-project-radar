@@ -1,0 +1,565 @@
+{
+  "version": 1,
+  "entries": {
+    "affaan-m/ecc": {
+      "repo_id": 1136590548,
+      "full_name": "affaan-m/ECC",
+      "html_url": "https://github.com/affaan-m/ECC",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 310963
+    },
+    "amber-lang/amber": {
+      "repo_id": 516106592,
+      "full_name": "amber-lang/amber",
+      "html_url": "https://github.com/amber-lang/amber",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 5250
+    },
+    "apache/dubbo": {
+      "repo_id": 4710920,
+      "full_name": "apache/dubbo",
+      "html_url": "https://github.com/apache/dubbo",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 41573
+    },
+    "armbian/build": {
+      "repo_id": 24905898,
+      "full_name": "armbian/build",
+      "html_url": "https://github.com/armbian/build",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 5564
+    },
+    "ashishps1/awesome-system-design-resources": {
+      "repo_id": 709589487,
+      "full_name": "ashishps1/awesome-system-design-resources",
+      "html_url": "https://github.com/ashishps1/awesome-system-design-resources",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 43599
+    },
+    "azl397985856/leetcode": {
+      "repo_id": 127407957,
+      "full_name": "azl397985856/leetcode",
+      "html_url": "https://github.com/azl397985856/leetcode",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 55703
+    },
+    "banach-space/llvm-tutor": {
+      "repo_id": 177661574,
+      "full_name": "banach-space/llvm-tutor",
+      "html_url": "https://github.com/banach-space/llvm-tutor",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 3457
+    },
+    "beclab/olares": {
+      "repo_id": 793379298,
+      "full_name": "beclab/Olares",
+      "html_url": "https://github.com/beclab/Olares",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 5385
+    },
+    "bottlerocket-os/bottlerocket": {
+      "repo_id": 179385712,
+      "full_name": "bottlerocket-os/bottlerocket",
+      "html_url": "https://github.com/bottlerocket-os/bottlerocket",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 9705
+    },
+    "chaitin/safeline": {
+      "repo_id": 626896474,
+      "full_name": "chaitin/SafeLine",
+      "html_url": "https://github.com/chaitin/SafeLine",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 23455
+    },
+    "clickhouse/clickhouse": {
+      "repo_id": 60246359,
+      "full_name": "ClickHouse/ClickHouse",
+      "html_url": "https://github.com/ClickHouse/ClickHouse",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 51155
+    },
+    "conductor-oss/conductor": {
+      "repo_id": 728981719,
+      "full_name": "conductor-oss/conductor",
+      "html_url": "https://github.com/conductor-oss/conductor",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 32512
+    },
+    "dapr/dapr": {
+      "repo_id": 192632000,
+      "full_name": "dapr/dapr",
+      "html_url": "https://github.com/dapr/dapr",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 26222
+    },
+    "dbeaver/dbeaver": {
+      "repo_id": 44662669,
+      "full_name": "dbeaver/dbeaver",
+      "html_url": "https://github.com/dbeaver/dbeaver",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 52542
+    },
+    "developer-y/cs-video-courses": {
+      "repo_id": 71583602,
+      "full_name": "Developer-Y/cs-video-courses",
+      "html_url": "https://github.com/Developer-Y/cs-video-courses",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 84994
+    },
+    "dietrichgebert/ponytail": {
+      "repo_id": 1266797999,
+      "full_name": "DietrichGebert/ponytail",
+      "html_url": "https://github.com/DietrichGebert/ponytail",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 199040
+    },
+    "dmlc/xgboost": {
+      "repo_id": 16587283,
+      "full_name": "dmlc/xgboost",
+      "html_url": "https://github.com/dmlc/xgboost",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 29018
+    },
+    "doocs/advanced-java": {
+      "repo_id": 151834062,
+      "full_name": "doocs/advanced-java",
+      "html_url": "https://github.com/doocs/advanced-java",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 79206
+    },
+    "doocs/leetcode": {
+      "repo_id": 149001365,
+      "full_name": "doocs/leetcode",
+      "html_url": "https://github.com/doocs/leetcode",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 36780
+    },
+    "drawdb-io/drawdb": {
+      "repo_id": 667110339,
+      "full_name": "drawdb-io/drawdb",
+      "html_url": "https://github.com/drawdb-io/drawdb",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 40442
+    },
+    "duckdb/duckdb": {
+      "repo_id": 138754790,
+      "full_name": "duckdb/duckdb",
+      "html_url": "https://github.com/duckdb/duckdb",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 43370
+    },
+    "edgcpp/compiler": {
+      "repo_id": 1381743704,
+      "full_name": "edgcpp/compiler",
+      "html_url": "https://github.com/edgcpp/compiler",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 1050
+    },
+    "elder-plinius/l1b3rt4s": {
+      "repo_id": 783829247,
+      "full_name": "elder-plinius/L1B3RT4S",
+      "html_url": "https://github.com/elder-plinius/L1B3RT4S",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 23539
+    },
+    "etcd-io/etcd": {
+      "repo_id": 11225014,
+      "full_name": "etcd-io/etcd",
+      "html_url": "https://github.com/etcd-io/etcd",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 52654
+    },
+    "f/prompts.chat": {
+      "repo_id": 574523116,
+      "full_name": "f/prompts.chat",
+      "html_url": "https://github.com/f/prompts.chat",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 178548
+    },
+    "firecrawl/firecrawl": {
+      "repo_id": 787076358,
+      "full_name": "firecrawl/firecrawl",
+      "html_url": "https://github.com/firecrawl/firecrawl",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 210476
+    },
+    "forthespada/cs-books": {
+      "repo_id": 328349603,
+      "full_name": "forthespada/CS-Books",
+      "html_url": "https://github.com/forthespada/CS-Books",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 28146
+    },
+    "foundry-rs/foundry": {
+      "repo_id": 404320053,
+      "full_name": "foundry-rs/foundry",
+      "html_url": "https://github.com/foundry-rs/foundry",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 10779
+    },
+    "google/jsir": {
+      "repo_id": 795825877,
+      "full_name": "google/jsir",
+      "html_url": "https://github.com/google/jsir",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 688
+    },
+    "graphify-labs/graphify": {
+      "repo_id": 1200597263,
+      "full_name": "Graphify-Labs/graphify",
+      "html_url": "https://github.com/Graphify-Labs/graphify",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 153589
+    },
+    "gyulyvgc/sniffnet": {
+      "repo_id": 519895363,
+      "full_name": "GyulyVGC/sniffnet",
+      "html_url": "https://github.com/GyulyVGC/sniffnet",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 43320
+    },
+    "heyputer/puter": {
+      "repo_id": 766341786,
+      "full_name": "HeyPuter/puter",
+      "html_url": "https://github.com/HeyPuter/puter",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 44274
+    },
+    "huggingface/transformers": {
+      "repo_id": 155220641,
+      "full_name": "huggingface/transformers",
+      "html_url": "https://github.com/huggingface/transformers",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 169351
+    },
+    "jwasham/coding-interview-university": {
+      "repo_id": 60493101,
+      "full_name": "jwasham/coding-interview-university",
+      "html_url": "https://github.com/jwasham/coding-interview-university",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 365084
+    },
+    "katef/libfsm": {
+      "repo_id": 80573145,
+      "full_name": "katef/libfsm",
+      "html_url": "https://github.com/katef/libfsm",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 987
+    },
+    "keygraphhq/shannon": {
+      "repo_id": 1065059442,
+      "full_name": "KeygraphHQ/shannon",
+      "html_url": "https://github.com/KeygraphHQ/shannon",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 52338
+    },
+    "krahets/hello-algo": {
+      "repo_id": 561730219,
+      "full_name": "krahets/hello-algo",
+      "html_url": "https://github.com/krahets/hello-algo",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 132752
+    },
+    "langchain-ai/langchain": {
+      "repo_id": 552661142,
+      "full_name": "langchain-ai/langchain",
+      "html_url": "https://github.com/langchain-ai/langchain",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 150019
+    },
+    "langgenius/dify": {
+      "repo_id": 626805178,
+      "full_name": "langgenius/dify",
+      "html_url": "https://github.com/langgenius/dify",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 161938
+    },
+    "mattpd/cpplinks": {
+      "repo_id": 40364738,
+      "full_name": "MattPD/cpplinks",
+      "html_url": "https://github.com/MattPD/cpplinks",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 5312
+    },
+    "meilisearch/meilisearch": {
+      "repo_id": 130688011,
+      "full_name": "meilisearch/meilisearch",
+      "html_url": "https://github.com/meilisearch/meilisearch",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 60016
+    },
+    "metabase/metabase": {
+      "repo_id": 30203935,
+      "full_name": "metabase/metabase",
+      "html_url": "https://github.com/metabase/metabase",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 50566
+    },
+    "microsoft/ml-for-beginners": {
+      "repo_id": 343965132,
+      "full_name": "microsoft/ML-For-Beginners",
+      "html_url": "https://github.com/microsoft/ML-For-Beginners",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 92496
+    },
+    "microsoft/qdk": {
+      "repo_id": 593773927,
+      "full_name": "microsoft/qdk",
+      "html_url": "https://github.com/microsoft/qdk",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 1044
+    },
+    "netdata/netdata": {
+      "repo_id": 10744183,
+      "full_name": "netdata/netdata",
+      "html_url": "https://github.com/netdata/netdata",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 81653
+    },
+    "nousresearch/hermes-agent": {
+      "repo_id": 1024554267,
+      "full_name": "NousResearch/hermes-agent",
+      "html_url": "https://github.com/NousResearch/hermes-agent",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 266228
+    },
+    "oi-wiki/oi-wiki": {
+      "repo_id": 140516736,
+      "full_name": "OI-wiki/OI-wiki",
+      "html_url": "https://github.com/OI-wiki/OI-wiki",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 27236
+    },
+    "ollama/ollama": {
+      "repo_id": 658928958,
+      "full_name": "ollama/ollama",
+      "html_url": "https://github.com/ollama/ollama",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 188185
+    },
+    "open-webui/open-webui": {
+      "repo_id": 701547123,
+      "full_name": "open-webui/open-webui",
+      "html_url": "https://github.com/open-webui/open-webui",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 159604
+    },
+    "openbq-org/openbb": {
+      "repo_id": 323048702,
+      "full_name": "openbq-org/OpenBB",
+      "html_url": "https://github.com/openbq-org/OpenBB",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 75758
+    },
+    "phil-opp/blog_os": {
+      "repo_id": 39575101,
+      "full_name": "phil-opp/blog_os",
+      "html_url": "https://github.com/phil-opp/blog_os",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 17835
+    },
+    "pingcap/tidb": {
+      "repo_id": 41986369,
+      "full_name": "pingcap/tidb",
+      "html_url": "https://github.com/pingcap/tidb",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 40779
+    },
+    "prisma/orm": {
+      "repo_id": 192925833,
+      "full_name": "prisma/orm",
+      "html_url": "https://github.com/prisma/orm",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 47775
+    },
+    "pytorch/pytorch": {
+      "repo_id": 65600975,
+      "full_name": "pytorch/pytorch",
+      "html_url": "https://github.com/pytorch/pytorch",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 105775
+    },
+    "rasbt/llms-from-scratch": {
+      "repo_id": 669879380,
+      "full_name": "rasbt/LLMs-from-scratch",
+      "html_url": "https://github.com/rasbt/LLMs-from-scratch",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 109075
+    },
+    "reactos/reactos": {
+      "repo_id": 105627846,
+      "full_name": "reactos/reactos",
+      "html_url": "https://github.com/reactos/reactos",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 18581
+    },
+    "redis/redis": {
+      "repo_id": 156018,
+      "full_name": "redis/redis",
+      "html_url": "https://github.com/redis/redis",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 77773
+    },
+    "redox-os/redox": {
+      "repo_id": 34275705,
+      "full_name": "redox-os/redox",
+      "html_url": "https://github.com/redox-os/redox",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 16757
+    },
+    "rohitg00/ai-engineering-from-scratch": {
+      "repo_id": 1185590488,
+      "full_name": "rohitg00/ai-engineering-from-scratch",
+      "html_url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 80273
+    },
+    "scipy/scipy": {
+      "repo_id": 1460385,
+      "full_name": "scipy/scipy",
+      "html_url": "https://github.com/scipy/scipy",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 15258
+    },
+    "seanprashad/leetcode-patterns": {
+      "repo_id": 163639063,
+      "full_name": "seanprashad/leetcode-patterns",
+      "html_url": "https://github.com/seanprashad/leetcode-patterns",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 14400
+    },
+    "serenityos/serenity": {
+      "repo_id": 160083795,
+      "full_name": "SerenityOS/serenity",
+      "html_url": "https://github.com/SerenityOS/serenity",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 34009
+    },
+    "sherlock-project/sherlock": {
+      "repo_id": 162998479,
+      "full_name": "sherlock-project/sherlock",
+      "html_url": "https://github.com/sherlock-project/sherlock",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 117813
+    },
+    "significant-gravitas/autogpt": {
+      "repo_id": 614765452,
+      "full_name": "Significant-Gravitas/AutoGPT",
+      "html_url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 188201
+    },
+    "soxoj/maigret": {
+      "repo_id": 275386910,
+      "full_name": "soxoj/maigret",
+      "html_url": "https://github.com/soxoj/maigret",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 41300
+    },
+    "spacedriveapp/spacedrive": {
+      "repo_id": 410749029,
+      "full_name": "spacedriveapp/spacedrive",
+      "html_url": "https://github.com/spacedriveapp/spacedrive",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 39613
+    },
+    "supabase/supabase": {
+      "repo_id": 214587193,
+      "full_name": "supabase/supabase",
+      "html_url": "https://github.com/supabase/supabase",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 115530
+    },
+    "systemdesign42/system-design-academy": {
+      "repo_id": 758002818,
+      "full_name": "systemdesign42/system-design-academy",
+      "html_url": "https://github.com/systemdesign42/system-design-academy",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 29878
+    },
+    "tensorflow/tensorflow": {
+      "repo_id": 45717250,
+      "full_name": "tensorflow/tensorflow",
+      "html_url": "https://github.com/tensorflow/tensorflow",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 201843
+    },
+    "tesseract-ocr/tesseract": {
+      "repo_id": 22887094,
+      "full_name": "tesseract-ocr/tesseract",
+      "html_url": "https://github.com/tesseract-ocr/tesseract",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 77670
+    },
+    "the-art-of-hacking/h4cker": {
+      "repo_id": 94801380,
+      "full_name": "The-Art-of-Hacking/h4cker",
+      "html_url": "https://github.com/The-Art-of-Hacking/h4cker",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 30390
+    },
+    "thealgorithms/java": {
+      "repo_id": 63477660,
+      "full_name": "TheAlgorithms/Java",
+      "html_url": "https://github.com/TheAlgorithms/Java",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 67345
+    },
+    "tock/tock": {
+      "repo_id": 36428094,
+      "full_name": "tock/tock",
+      "html_url": "https://github.com/tock/tock",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 6517
+    },
+    "ublue-os/bazzite": {
+      "repo_id": 599731589,
+      "full_name": "ublue-os/bazzite",
+      "html_url": "https://github.com/ublue-os/bazzite",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 9413
+    },
+    "usestrix/strix": {
+      "repo_id": 1032808806,
+      "full_name": "usestrix/strix",
+      "html_url": "https://github.com/usestrix/strix",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 77672
+    },
+    "verilator/verilator": {
+      "repo_id": 191842184,
+      "full_name": "verilator/verilator",
+      "html_url": "https://github.com/verilator/verilator",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 4111
+    },
+    "webassembly/binaryen": {
+      "repo_id": 45208608,
+      "full_name": "WebAssembly/binaryen",
+      "html_url": "https://github.com/WebAssembly/binaryen",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 8688
+    },
+    "werwolv/imhex": {
+      "repo_id": 311683390,
+      "full_name": "WerWolv/ImHex",
+      "html_url": "https://github.com/WerWolv/ImHex",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 56060
+    },
+    "williamfiset/algorithms": {
+      "repo_id": 85371262,
+      "full_name": "williamfiset/algorithms",
+      "html_url": "https://github.com/williamfiset/algorithms",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 18920
+    },
+    "x64dbg/x64dbg": {
+      "repo_id": 33791743,
+      "full_name": "x64dbg/x64dbg",
+      "html_url": "https://github.com/x64dbg/x64dbg",
+      "posted_at": "2026-11-26T11:03:20Z",
+      "stars_at_post": 50403
+    }
+  }
+}

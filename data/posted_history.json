@@ -344,6 +344,13 @@
       "posted_at": "2026-11-27T18:41:49Z",
       "stars_at_post": 186
     },
+    "amals367/amafloat": {
+      "repo_id": 1486262537,
+      "full_name": "AmaLS367/AmaFloat",
+      "html_url": "https://github.com/AmaLS367/AmaFloat",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 13
+    },
     "amar683/tiny-vision": {
       "repo_id": 1457811982,
       "full_name": "amar683/tiny-vision",
@@ -589,6 +596,13 @@
       "posted_at": "2026-11-27T18:41:49Z",
       "stars_at_post": 10
     },
+    "babyfat012/multi-channel-data-ai-platform": {
+      "repo_id": 1378123100,
+      "full_name": "Babyfat012/multi-channel-data-ai-platform",
+      "html_url": "https://github.com/Babyfat012/multi-channel-data-ai-platform",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 10
+    },
     "balanov/skein": {
       "repo_id": 1443615366,
       "full_name": "Balanov/skein",
@@ -764,6 +778,13 @@
       "posted_at": "2026-11-28T17:23:28Z",
       "stars_at_post": 15
     },
+    "brunnojob/forgelabs": {
+      "repo_id": 1474698642,
+      "full_name": "brunnojob/ForgeLabs",
+      "html_url": "https://github.com/brunnojob/ForgeLabs",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 123
+    },
     "brunnojob/forgescope": {
       "repo_id": 1464712288,
       "full_name": "brunnojob/forgescope",
@@ -868,6 +889,13 @@
       "html_url": "https://github.com/chenyizhi123/Zeta0",
       "posted_at": "2026-11-26T11:39:19Z",
       "stars_at_post": 74
+    },
+    "chobitsx/githalo": {
+      "repo_id": 1467478273,
+      "full_name": "chobitsX/githalo",
+      "html_url": "https://github.com/chobitsX/githalo",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 164
     },
     "chriskearney/siliconforest": {
       "repo_id": 1424595693,
@@ -1142,6 +1170,13 @@
       "posted_at": "2026-11-28T17:23:28Z",
       "stars_at_post": 22
     },
+    "deemo0666/pallas-agent": {
+      "repo_id": 1458270293,
+      "full_name": "deemo0666/pallas-agent",
+      "html_url": "https://github.com/deemo0666/pallas-agent",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 266
+    },
     "deng-ge-open-source/rl_selfrisingrobot_stackforce": {
       "repo_id": 1449649463,
       "full_name": "Deng-ge-open-source/RL_SelfRisingRobot_StackForce",
@@ -1197,6 +1232,13 @@
       "html_url": "https://github.com/dexremo/dexremo",
       "posted_at": "2026-12-05T17:46:19Z",
       "stars_at_post": 19
+    },
+    "dexretargetbench/h2r-bench": {
+      "repo_id": 1482658115,
+      "full_name": "DexRetargetBench/h2r-bench",
+      "html_url": "https://github.com/DexRetargetBench/h2r-bench",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 40
     },
     "dhanushnehru/system-design-playground": {
       "repo_id": 1475510030,
@@ -1281,6 +1323,13 @@
       "html_url": "https://github.com/duartegroup/CHELATE",
       "posted_at": "2026-11-29T17:27:41Z",
       "stars_at_post": 13
+    },
+    "dumhouse/clavis": {
+      "repo_id": 1454035242,
+      "full_name": "Dumhouse/clavis",
+      "html_url": "https://github.com/Dumhouse/clavis",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 10
     },
     "dungnguyenv/pinwall": {
       "repo_id": 1455014279,
@@ -1422,12 +1471,26 @@
       "posted_at": "2026-11-26T11:39:19Z",
       "stars_at_post": 502
     },
+    "eveningstudy/verre": {
+      "repo_id": 1468587428,
+      "full_name": "EveningStudy/verre",
+      "html_url": "https://github.com/EveningStudy/verre",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 120
+    },
     "evolcore/falconeye-fpv": {
       "repo_id": 1440150841,
       "full_name": "EVOLCORE/FalconEye-FPV",
       "html_url": "https://github.com/EVOLCORE/FalconEye-FPV",
       "posted_at": "2026-11-27T18:41:49Z",
       "stars_at_post": 51
+    },
+    "exilemoulei/pob4agents": {
+      "repo_id": 1455265634,
+      "full_name": "exilemoulei/pob4agents",
+      "html_url": "https://github.com/exilemoulei/pob4agents",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 346
     },
     "exnoxsis/premiere-pro": {
       "repo_id": 1473769759,
@@ -1568,6 +1631,13 @@
       "html_url": "https://github.com/Future-Proof-DS/interactive-ai-ml-tools",
       "posted_at": "2026-11-26T11:29:48Z",
       "stars_at_post": 304
+    },
+    "future-proof-ds/mlops-for-data-scientists": {
+      "repo_id": 1486012502,
+      "full_name": "Future-Proof-DS/mlops-for-data-scientists",
+      "html_url": "https://github.com/Future-Proof-DS/mlops-for-data-scientists",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 49
     },
     "futuremls-lab/flashstates": {
       "repo_id": 1451341946,
@@ -1870,6 +1940,13 @@
       "posted_at": "2026-12-05T17:46:19Z",
       "stars_at_post": 2203
     },
+    "hcksir/ros2-smart-vehicle": {
+      "repo_id": 1480616076,
+      "full_name": "HckSir/ros2-smart-vehicle",
+      "html_url": "https://github.com/HckSir/ros2-smart-vehicle",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 22
+    },
     "heaven999b/hello-agent-system": {
       "repo_id": 1389939423,
       "full_name": "heaven999b/hello-agent-system",
@@ -2086,6 +2163,13 @@
       "html_url": "https://github.com/ianTPE/tetra-unfold",
       "posted_at": "2026-11-26T11:39:19Z",
       "stars_at_post": 84
+    },
+    "ichikuruma22-star/agent-hub": {
+      "repo_id": 1472760710,
+      "full_name": "ichikuruma22-star/agent-hub",
+      "html_url": "https://github.com/ichikuruma22-star/agent-hub",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 132
     },
     "identity4/tetsuos": {
       "repo_id": 1454513711,
@@ -2780,6 +2864,13 @@
       "posted_at": "2026-12-07T22:31:00Z",
       "stars_at_post": 14
     },
+    "luban-agents/luban": {
+      "repo_id": 1487380156,
+      "full_name": "Luban-Agents/Luban",
+      "html_url": "https://github.com/Luban-Agents/Luban",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 90
+    },
     "lucia-huang7/moe-ep-dispatch": {
       "repo_id": 1423607136,
       "full_name": "lucia-huang7/moe-ep-dispatch",
@@ -3109,6 +3200,13 @@
       "posted_at": "2026-11-26T11:39:19Z",
       "stars_at_post": 153
     },
+    "mocasus/relay-hub": {
+      "repo_id": 1485816628,
+      "full_name": "mocasus/relay-hub",
+      "html_url": "https://github.com/mocasus/relay-hub",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 337
+    },
     "mocasus/unprompted": {
       "repo_id": 1476749632,
       "full_name": "mocasus/unprompted",
@@ -3402,6 +3500,13 @@
       "html_url": "https://github.com/NVIDIA/nsight-perf-sdk-for-ai",
       "posted_at": "2026-12-02T06:35:17Z",
       "stars_at_post": 122
+    },
+    "nvlabs/nanolize": {
+      "repo_id": 1483717271,
+      "full_name": "NVlabs/nanolize",
+      "html_url": "https://github.com/NVlabs/nanolize",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 428
     },
     "oathbreaker-ai/oathburn": {
       "repo_id": 1476038686,
@@ -4453,6 +4558,13 @@
       "posted_at": "2026-12-02T06:35:17Z",
       "stars_at_post": 13
     },
+    "skywalker-yqz/zoomlynx": {
+      "repo_id": 1479038920,
+      "full_name": "Skywalker-yqz/ZoomLynx",
+      "html_url": "https://github.com/Skywalker-yqz/ZoomLynx",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 15
+    },
     "slatedb/slatedb-etcd": {
       "repo_id": 1461802383,
       "full_name": "slatedb/slatedb-etcd",
@@ -4508,6 +4620,13 @@
       "html_url": "https://github.com/spiderveer1-byte/play-reactive-slick",
       "posted_at": "2026-11-26T11:29:48Z",
       "stars_at_post": 149
+    },
+    "spytensor/muster": {
+      "repo_id": 1472670001,
+      "full_name": "spytensor/muster",
+      "html_url": "https://github.com/spytensor/muster",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 193
     },
     "sreenidhbonagiri/pulse": {
       "repo_id": 1359548194,
@@ -4586,6 +4705,13 @@
       "posted_at": "2026-12-02T06:35:17Z",
       "stars_at_post": 25
     },
+    "summer-exe/deskbot": {
+      "repo_id": 1486790864,
+      "full_name": "summer-exe/deskbot",
+      "html_url": "https://github.com/summer-exe/deskbot",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 25
+    },
     "sunxiaohui2025/ai-infra-handbook": {
       "repo_id": 1446449228,
       "full_name": "sunxiaohui2025/AI-Infra-Handbook",
@@ -4634,6 +4760,13 @@
       "html_url": "https://github.com/synchopate/llama-modchip",
       "posted_at": "2026-11-27T18:41:49Z",
       "stars_at_post": 1424
+    },
+    "synvia-corp/open-higgsfield": {
+      "repo_id": 1482841898,
+      "full_name": "synvia-corp/Open-Higgsfield",
+      "html_url": "https://github.com/synvia-corp/Open-Higgsfield",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 203
     },
     "tablecli/tablecli": {
       "repo_id": 1467822662,
@@ -4907,6 +5040,13 @@
       "html_url": "https://github.com/tuotuoLyu/ForesightSafety-VLA",
       "posted_at": "2026-11-28T17:23:28Z",
       "stars_at_post": 86
+    },
+    "turhanergene/camwho": {
+      "repo_id": 1481495046,
+      "full_name": "TurhanErgene/camwho",
+      "html_url": "https://github.com/TurhanErgene/camwho",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 11
     },
     "turtlereside/gemini-config-checker-": {
       "repo_id": 1459018145,
@@ -5841,6 +5981,13 @@
       "posted_at": "2026-11-28T17:23:28Z",
       "stars_at_post": 1140
     },
+    "dayuwang401/vidroutebench": {
+      "repo_id": 1461256214,
+      "full_name": "dayuwang401/VidRouteBench",
+      "html_url": "https://github.com/dayuwang401/VidRouteBench",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 290
+    },
     "deadinternetstudios/100x-engineer-skill": {
       "repo_id": 1468649172,
       "full_name": "DeadInternetStudios/100x-engineer-skill",
@@ -5876,6 +6023,20 @@
       "posted_at": "2026-12-05T17:46:19Z",
       "stars_at_post": 764
     },
+    "dwisiswant0/git-coworktree": {
+      "repo_id": 1474638538,
+      "full_name": "dwisiswant0/git-coworktree",
+      "html_url": "https://github.com/dwisiswant0/git-coworktree",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 143
+    },
+    "edgcpp/compiler": {
+      "repo_id": 1381743704,
+      "full_name": "edgcpp/compiler",
+      "html_url": "https://github.com/edgcpp/compiler",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 1063
+    },
     "egorov1998/acronis-cyber-backup-16": {
       "repo_id": 1482739406,
       "full_name": "egorov1998/acronis-cyber-backup-16",
@@ -5904,6 +6065,13 @@
       "posted_at": "2026-11-27T18:41:49Z",
       "stars_at_post": 380
     },
+    "electronicarts/perf-gs": {
+      "repo_id": 1453804899,
+      "full_name": "electronicarts/perf-gs",
+      "html_url": "https://github.com/electronicarts/perf-gs",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 364
+    },
     "eneskeremaydin/seniormode": {
       "repo_id": 1473778101,
       "full_name": "EnesKeremAYDIN/SeniorMode",
@@ -5931,6 +6099,13 @@
       "html_url": "https://github.com/eust-w/open-robotics-plugin",
       "posted_at": "2026-12-04T17:44:10Z",
       "stars_at_post": 282
+    },
+    "exilemoulei/pob4agents": {
+      "repo_id": 1455265634,
+      "full_name": "exilemoulei/pob4agents",
+      "html_url": "https://github.com/exilemoulei/pob4agents",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 346
     },
     "exnoxsis/premiere-pro": {
       "repo_id": 1473769759,
@@ -5988,6 +6163,13 @@
       "posted_at": "2026-12-05T17:46:19Z",
       "stars_at_post": 38
     },
+    "future-proof-ds/mlops-for-data-scientists": {
+      "repo_id": 1486012502,
+      "full_name": "Future-Proof-DS/mlops-for-data-scientists",
+      "html_url": "https://github.com/Future-Proof-DS/mlops-for-data-scientists",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 49
+    },
     "futuremls-lab/flashstates": {
       "repo_id": 1451341946,
       "full_name": "FutureMLS-Lab/FlashStates",
@@ -6029,6 +6211,13 @@
       "html_url": "https://github.com/greenteamsky/mem-labs-2026",
       "posted_at": "2026-11-29T17:27:41Z",
       "stars_at_post": 67
+    },
+    "hacker2025998/cvedeck": {
+      "repo_id": 1484474139,
+      "full_name": "HACKER2025998/cvedeck",
+      "html_url": "https://github.com/HACKER2025998/cvedeck",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 55
     },
     "happyfox001/cleanjepa": {
       "repo_id": 1478131482,
@@ -6345,6 +6534,13 @@
       "posted_at": "2026-11-30T21:59:10Z",
       "stars_at_post": 333
     },
+    "luban-agents/luban": {
+      "repo_id": 1487380156,
+      "full_name": "Luban-Agents/Luban",
+      "html_url": "https://github.com/Luban-Agents/Luban",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 90
+    },
     "lukendeasy/open-diagram": {
       "repo_id": 1463127932,
       "full_name": "lukendeasy/open-diagram",
@@ -6436,6 +6632,13 @@
       "posted_at": "2026-11-28T17:23:28Z",
       "stars_at_post": 1293
     },
+    "mocasus/relay-hub": {
+      "repo_id": 1485816628,
+      "full_name": "mocasus/relay-hub",
+      "html_url": "https://github.com/mocasus/relay-hub",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 337
+    },
     "mocasus/unprompted": {
       "repo_id": 1476749632,
       "full_name": "mocasus/unprompted",
@@ -6492,6 +6695,13 @@
       "posted_at": "2026-12-07T22:31:00Z",
       "stars_at_post": 138
     },
+    "nvlabs/nanolize": {
+      "repo_id": 1483717271,
+      "full_name": "NVlabs/nanolize",
+      "html_url": "https://github.com/NVlabs/nanolize",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 428
+    },
     "oathbreaker-ai/oathburn": {
       "repo_id": 1476038686,
       "full_name": "Oathbreaker-AI/oathburn",
@@ -6534,6 +6744,13 @@
       "posted_at": "2026-11-26T11:29:48Z",
       "stars_at_post": 1340
     },
+    "oriliz/agent-crop": {
+      "repo_id": 1457507582,
+      "full_name": "oriliz/agent-crop",
+      "html_url": "https://github.com/oriliz/agent-crop",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 343
+    },
     "patrku/mathworks-polyspace": {
       "repo_id": 1472263671,
       "full_name": "patrku/mathworks-polyspace",
@@ -6554,6 +6771,13 @@
       "html_url": "https://github.com/pierridotite/mobile-agent-testers",
       "posted_at": "2026-11-26T11:29:48Z",
       "stars_at_post": 2421
+    },
+    "piomin/ai-software-factory": {
+      "repo_id": 1463416046,
+      "full_name": "piomin/ai-software-factory",
+      "html_url": "https://github.com/piomin/ai-software-factory",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 296
     },
     "prakash-taylor42/solarwinds-engineer-toolset-12": {
       "repo_id": 1482807694,
@@ -6631,6 +6855,13 @@
       "html_url": "https://github.com/Red2076-arch/waifu2x-image-upscaler-windows",
       "posted_at": "2026-11-27T18:41:49Z",
       "stars_at_post": 117
+    },
+    "redlnx-dev/redlnx": {
+      "repo_id": 1486139471,
+      "full_name": "RedLnx-dev/redlnx",
+      "html_url": "https://github.com/RedLnx-dev/redlnx",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 29
     },
     "replit/datacat": {
       "repo_id": 1460835528,
@@ -6793,6 +7024,13 @@
       "posted_at": "2026-11-26T11:29:48Z",
       "stars_at_post": 2330
     },
+    "sao-coding/locus": {
+      "repo_id": 1460859998,
+      "full_name": "sao-coding/locus",
+      "html_url": "https://github.com/sao-coding/locus",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 275
+    },
     "saurabh-digital/cmder": {
       "repo_id": 1472254033,
       "full_name": "Saurabh-digital/cmder",
@@ -6912,6 +7150,13 @@
       "posted_at": "2026-11-26T11:29:48Z",
       "stars_at_post": 889
     },
+    "spytensor/muster": {
+      "repo_id": 1472670001,
+      "full_name": "spytensor/muster",
+      "html_url": "https://github.com/spytensor/muster",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 193
+    },
     "sresarehumantoo/artex-cc": {
       "repo_id": 1466709643,
       "full_name": "sresarehumantoo/ARTEX-CC",
@@ -6932,6 +7177,20 @@
       "html_url": "https://github.com/starnorth1994/logitech-ghub-2026",
       "posted_at": "2026-11-29T17:27:41Z",
       "stars_at_post": 66
+    },
+    "stayunexposed/stayunexposed-windows": {
+      "repo_id": 1461221158,
+      "full_name": "StayUnexposed/StayUnexposed-windows",
+      "html_url": "https://github.com/StayUnexposed/StayUnexposed-windows",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 267
+    },
+    "summer-exe/deskbot": {
+      "repo_id": 1486790864,
+      "full_name": "summer-exe/deskbot",
+      "html_url": "https://github.com/summer-exe/deskbot",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 25
     },
     "susanwojcik2004/dreamweaver-2026": {
       "repo_id": 1475723213,
@@ -6960,6 +7219,13 @@
       "html_url": "https://github.com/synchopate/llama-modchip",
       "posted_at": "2026-11-28T17:23:28Z",
       "stars_at_post": 1431
+    },
+    "synvia-corp/open-higgsfield": {
+      "repo_id": 1482841898,
+      "full_name": "synvia-corp/Open-Higgsfield",
+      "html_url": "https://github.com/synvia-corp/Open-Higgsfield",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 203
     },
     "testcompupa-sketch/avast-premium-security-fadalan": {
       "repo_id": 1474584841,
@@ -7073,6 +7339,13 @@
       "posted_at": "2026-12-06T17:41:00Z",
       "stars_at_post": 771
     },
+    "white-yc/pixelmatte": {
+      "repo_id": 1471253017,
+      "full_name": "White-YC/pixelmatte",
+      "html_url": "https://github.com/White-YC/pixelmatte",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 176
+    },
     "whiteadam6827/acronis-cyber-protect-2026": {
       "repo_id": 1475798106,
       "full_name": "whiteadam6827/acronis-cyber-protect-2026",
@@ -7149,6 +7422,13 @@
       "html_url": "https://github.com/ysunyang4/Nexus",
       "posted_at": "2026-11-26T11:29:48Z",
       "stars_at_post": 509
+    },
+    "yungsnat/reformed-agent": {
+      "repo_id": 1451242298,
+      "full_name": "yungSNAT/reformed-agent",
+      "html_url": "https://github.com/yungSNAT/reformed-agent",
+      "posted_at": "2026-12-08T21:10:13Z",
+      "stars_at_post": 382
     },
     "yuri-sethi698/lacerte-tax-2026": {
       "repo_id": 1475669317,

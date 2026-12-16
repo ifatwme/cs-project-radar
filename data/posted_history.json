@@ -134,6 +134,13 @@
       "posted_at": "2026-11-27T18:41:49Z",
       "stars_at_post": 15
     },
+    "abdullah-forge/novibes": {
+      "repo_id": 1490904717,
+      "full_name": "abdullah-forge/novibes",
+      "html_url": "https://github.com/abdullah-forge/novibes",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 10
+    },
     "abdullahdar337-ui/kyi-warrant-auditor": {
       "repo_id": 1473732883,
       "full_name": "abdullahdar337-ui/kyi-warrant-auditor",
@@ -267,6 +274,13 @@
       "posted_at": "2026-12-06T17:41:00Z",
       "stars_at_post": 142
     },
+    "ai-prompt-development/ai-prompt-development.github.io": {
+      "repo_id": 1480771424,
+      "full_name": "AI-Prompt-Development/ai-prompt-development.github.io",
+      "html_url": "https://github.com/AI-Prompt-Development/ai-prompt-development.github.io",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 22
+    },
     "ai-sdlc-factory/ai-sdlc-factory": {
       "repo_id": 1467968479,
       "full_name": "ai-sdlc-factory/ai-sdlc-factory",
@@ -329,6 +343,13 @@
       "html_url": "https://github.com/airoa-org/yubi-real2sim",
       "posted_at": "2026-11-30T21:59:10Z",
       "stars_at_post": 18
+    },
+    "ajimati/vitest-environment-prisma-postgres": {
+      "repo_id": 1497814398,
+      "full_name": "Ajimati/Vitest-Environment-Prisma-Postgres",
+      "html_url": "https://github.com/Ajimati/Vitest-Environment-Prisma-Postgres",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 24
     },
     "akajehassanat-hue/graphisoft-bimx-viewer": {
       "repo_id": 1478293178,
@@ -561,6 +582,13 @@
       "posted_at": "2026-11-27T18:41:49Z",
       "stars_at_post": 13
     },
+    "aravindsp01/data-stream-simulator": {
+      "repo_id": 1492446085,
+      "full_name": "AravindSp01/Data-Stream-Simulator",
+      "html_url": "https://github.com/AravindSp01/Data-Stream-Simulator",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 70
+    },
     "arcships/rutis-network": {
       "repo_id": 1439527391,
       "full_name": "arcships/rutis-network",
@@ -778,6 +806,13 @@
       "posted_at": "2026-12-03T10:59:44Z",
       "stars_at_post": 186
     },
+    "benjaminboisteux/xsplit-deployment-pipeline": {
+      "repo_id": 1492454181,
+      "full_name": "benjaminboisteux/xsplit-deployment-pipeline",
+      "html_url": "https://github.com/benjaminboisteux/xsplit-deployment-pipeline",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 223
+    },
     "benjingei/real-time-operations-intelligence-accelerator": {
       "repo_id": 1448365139,
       "full_name": "BenjiNgei/real-time-operations-intelligence-accelerator",
@@ -812,6 +847,20 @@
       "html_url": "https://github.com/BesideBird/Anilist_monitor_resp",
       "posted_at": "2026-12-03T10:59:44Z",
       "stars_at_post": 57
+    },
+    "beti17daniel-dot/vital-vst": {
+      "repo_id": 1491759664,
+      "full_name": "beti17daniel-dot/vital-vst",
+      "html_url": "https://github.com/beti17daniel-dot/vital-vst",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 223
+    },
+    "bhmauto/total-commander-deploy-script": {
+      "repo_id": 1491755776,
+      "full_name": "bhmauto/total-commander-deploy-script",
+      "html_url": "https://github.com/bhmauto/total-commander-deploy-script",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 223
     },
     "bhqanhuit/unsplat": {
       "repo_id": 1494178852,
@@ -868,6 +917,13 @@
       "html_url": "https://github.com/BlueRingsLabs/no-shortcuts",
       "posted_at": "2026-11-29T17:27:41Z",
       "stars_at_post": 178
+    },
+    "bobbyiliev/introduction-to-kubernetes-ebook": {
+      "repo_id": 1489145414,
+      "full_name": "bobbyiliev/introduction-to-kubernetes-ebook",
+      "html_url": "https://github.com/bobbyiliev/introduction-to-kubernetes-ebook",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 10
     },
     "bobsled-inc/dogsled-core": {
       "repo_id": 1437226770,
@@ -1065,6 +1121,13 @@
       "posted_at": "2026-12-13T00:55:13Z",
       "stars_at_post": 178
     },
+    "ccarter01011/traxagent-claude-plugin": {
+      "repo_id": 1461695121,
+      "full_name": "ccarter01011/traxagent-claude-plugin",
+      "html_url": "https://github.com/ccarter01011/traxagent-claude-plugin",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 248
+    },
     "cerebralcoding/refract": {
       "repo_id": 1488310440,
       "full_name": "CerebralCoding/refract",
@@ -1260,6 +1323,13 @@
       "html_url": "https://github.com/corefense-security/trowl",
       "posted_at": "2026-11-29T17:27:41Z",
       "stars_at_post": 18
+    },
+    "corpdock-ai/corpdock": {
+      "repo_id": 1489794359,
+      "full_name": "corpdock-ai/corpdock",
+      "html_url": "https://github.com/corpdock-ai/corpdock",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 182
     },
     "cr4zyp4ul/quicken-deluxe": {
       "repo_id": 1466773035,
@@ -1632,6 +1702,13 @@
       "posted_at": "2026-11-27T18:41:49Z",
       "stars_at_post": 29
     },
+    "douglassantos9751-cloud/openiv-modding-tool": {
+      "repo_id": 1491730901,
+      "full_name": "douglassantos9751-cloud/openiv-modding-tool",
+      "html_url": "https://github.com/douglassantos9751-cloud/openiv-modding-tool",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 224
+    },
     "drhazemali/well-architected": {
       "repo_id": 1496260971,
       "full_name": "DrHazemAli/well-architected",
@@ -1722,6 +1799,13 @@
       "html_url": "https://github.com/dyfcalid/code-any-shape",
       "posted_at": "2026-12-09T23:54:57Z",
       "stars_at_post": 74
+    },
+    "e3chovivi/zhuangllm": {
+      "repo_id": 1485834471,
+      "full_name": "e3chovivi/ZhuangLLM",
+      "html_url": "https://github.com/e3chovivi/ZhuangLLM",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 15
     },
     "earayu/mingle": {
       "repo_id": 1453677702,
@@ -1919,6 +2003,13 @@
       "posted_at": "2026-12-13T00:55:13Z",
       "stars_at_post": 176
     },
+    "fan-ziqi/anymotion": {
+      "repo_id": 1474184108,
+      "full_name": "fan-ziqi/anymotion",
+      "html_url": "https://github.com/fan-ziqi/anymotion",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 38
+    },
     "fareselsayed/harborline-lab": {
       "repo_id": 1446282183,
       "full_name": "FaresElsayed/harborline-lab",
@@ -1946,6 +2037,20 @@
       "html_url": "https://github.com/fastnine102-sys/on1-nosync",
       "posted_at": "2026-12-11T02:21:30Z",
       "stars_at_post": 120
+    },
+    "fattymango/gegen": {
+      "repo_id": 1495012638,
+      "full_name": "fattymango/gegen",
+      "html_url": "https://github.com/fattymango/gegen",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 21
+    },
+    "felipemarifelipemari-sudo/xtream-codes-deployment-tool": {
+      "repo_id": 1492454355,
+      "full_name": "felipemarifelipemari-sudo/xtream-codes-deployment-tool",
+      "html_url": "https://github.com/felipemarifelipemari-sudo/xtream-codes-deployment-tool",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 224
     },
     "felix-debug-1/marktext-markdown-editor": {
       "repo_id": 1478297500,
@@ -2065,6 +2170,13 @@
       "html_url": "https://github.com/frontier-ai-next/ESpaDa",
       "posted_at": "2026-12-05T17:46:19Z",
       "stars_at_post": 38
+    },
+    "future-agi/omega": {
+      "repo_id": 1490952445,
+      "full_name": "future-agi/omega",
+      "html_url": "https://github.com/future-agi/omega",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 920
     },
     "future-agi/trajectdb": {
       "repo_id": 1496369507,
@@ -2339,6 +2451,20 @@
       "posted_at": "2026-12-02T06:35:17Z",
       "stars_at_post": 17
     },
+    "h4ltbackend/yuzu-deployment-pipeline": {
+      "repo_id": 1492456760,
+      "full_name": "h4ltbackend/yuzu-deployment-pipeline",
+      "html_url": "https://github.com/h4ltbackend/yuzu-deployment-pipeline",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 226
+    },
+    "habib-123300/wondershare-edrawmax": {
+      "repo_id": 1492448460,
+      "full_name": "HABIB-123300/wondershare-edrawmax",
+      "html_url": "https://github.com/HABIB-123300/wondershare-edrawmax",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 223
+    },
     "hackclub/orchard": {
       "repo_id": 1460853104,
       "full_name": "hackclub/orchard",
@@ -2478,6 +2604,13 @@
       "html_url": "https://github.com/hexsyro/kaggle-dress-rehearsal",
       "posted_at": "2026-11-26T11:29:48Z",
       "stars_at_post": 44
+    },
+    "hexsyro/late-delivery-batch-predictor": {
+      "repo_id": 1467541148,
+      "full_name": "hexsyro/late-delivery-batch-predictor",
+      "html_url": "https://github.com/hexsyro/late-delivery-batch-predictor",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 16
     },
     "hexsyro/loan-default-detective": {
       "repo_id": 1436591597,
@@ -2787,6 +2920,13 @@
       "posted_at": "2026-11-30T21:59:10Z",
       "stars_at_post": 16
     },
+    "indudissa132/zapier-deployment-config": {
+      "repo_id": 1492455885,
+      "full_name": "indudissa132/zapier-deployment-config",
+      "html_url": "https://github.com/indudissa132/zapier-deployment-config",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 226
+    },
     "ineedfoundmyway/planrelay": {
       "repo_id": 1458596590,
       "full_name": "ineedfoundmyway/planrelay",
@@ -2870,6 +3010,20 @@
       "html_url": "https://github.com/Ivory-73/cyberpunk-2077-modding-framework",
       "posted_at": "2026-11-30T21:59:10Z",
       "stars_at_post": 683
+    },
+    "izackis/ai-image-check-wp-plugin": {
+      "repo_id": 1497090370,
+      "full_name": "izackis/ai-image-check-wp-plugin",
+      "html_url": "https://github.com/izackis/ai-image-check-wp-plugin",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 20
+    },
+    "izumasenseibarbosadeavela12-tech/sidestore-deployment-pipeline": {
+      "repo_id": 1491745540,
+      "full_name": "izumasenseibarbosadeavela12-tech/sidestore-deployment-pipeline",
+      "html_url": "https://github.com/izumasenseibarbosadeavela12-tech/sidestore-deployment-pipeline",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 225
     },
     "j-reach/agnes-video-generator": {
       "repo_id": 1473610345,
@@ -3185,6 +3339,13 @@
       "html_url": "https://github.com/kerlenton/bootgpt",
       "posted_at": "2026-11-26T11:29:48Z",
       "stars_at_post": 109
+    },
+    "kevinalghifari19/awareness-liquid": {
+      "repo_id": 1497091417,
+      "full_name": "kevinalghifari19/awareness-liquid",
+      "html_url": "https://github.com/kevinalghifari19/awareness-liquid",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 19
     },
     "khalid5060/fin-maestro-web-app": {
       "repo_id": 1490492010,
@@ -3711,6 +3872,13 @@
       "posted_at": "2026-11-27T18:41:49Z",
       "stars_at_post": 917
     },
+    "manmay01-bug/local-llm-chat-ui": {
+      "repo_id": 1493090724,
+      "full_name": "MANMAY01-bug/local-llm-chat-ui",
+      "html_url": "https://github.com/MANMAY01-bug/local-llm-chat-ui",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 225
+    },
     "mansoor-mamnoon/wormsign": {
       "repo_id": 1467381130,
       "full_name": "mansoor-mamnoon/wormsign",
@@ -3830,6 +3998,13 @@
       "posted_at": "2026-11-26T11:29:48Z",
       "stars_at_post": 8237
     },
+    "mdkishere33/topaz-video-enhance-ai": {
+      "repo_id": 1491755736,
+      "full_name": "mdkishere33/topaz-video-enhance-ai",
+      "html_url": "https://github.com/mdkishere33/topaz-video-enhance-ai",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 224
+    },
     "meh4058/crypto-analytics-platform": {
       "repo_id": 1490486950,
       "full_name": "Meh4058/crypto-analytics-platform",
@@ -3892,6 +4067,13 @@
       "html_url": "https://github.com/microsoft/FreeHand",
       "posted_at": "2026-12-03T10:59:44Z",
       "stars_at_post": 681
+    },
+    "midudev/brechas.es": {
+      "repo_id": 1497590808,
+      "full_name": "midudev/brechas.es",
+      "html_url": "https://github.com/midudev/brechas.es",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 18
     },
     "mikan-919/galois": {
       "repo_id": 1485429911,
@@ -4201,6 +4383,13 @@
       "posted_at": "2026-11-26T11:29:48Z",
       "stars_at_post": 2656
     },
+    "nagisanzenin/nonhuman": {
+      "repo_id": 1469739415,
+      "full_name": "nagisanzenin/nonhuman",
+      "html_url": "https://github.com/nagisanzenin/nonhuman",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 215
+    },
     "namastack/namastack-once": {
       "repo_id": 1456374879,
       "full_name": "namastack/namastack-once",
@@ -4299,6 +4488,13 @@
       "posted_at": "2026-11-30T21:59:10Z",
       "stars_at_post": 11
     },
+    "nicolekorber70-collab/xyplorer-desktop-utility": {
+      "repo_id": 1492454424,
+      "full_name": "nicolekorber70-collab/xyplorer-desktop-utility",
+      "html_url": "https://github.com/nicolekorber70-collab/xyplorer-desktop-utility",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 231
+    },
     "nihongo-editor/crypto-accumulation-scanner": {
       "repo_id": 1459175798,
       "full_name": "Nihongo-editor/crypto-accumulation-scanner",
@@ -4312,6 +4508,13 @@
       "html_url": "https://github.com/nimongwe/hasselblad-phocus-3",
       "posted_at": "2026-12-12T02:11:21Z",
       "stars_at_post": 120
+    },
+    "nishant203code/sentrix": {
+      "repo_id": 1458614621,
+      "full_name": "nishant203code/SentriX",
+      "html_url": "https://github.com/nishant203code/SentriX",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 12
     },
     "nitidio/nitid": {
       "repo_id": 1448454777,
@@ -4347,6 +4550,13 @@
       "html_url": "https://github.com/nmjfry/active-vision-transformers",
       "posted_at": "2026-12-04T17:44:10Z",
       "stars_at_post": 121
+    },
+    "nominoodle/wondershare-uniconverter-utility": {
+      "repo_id": 1492452118,
+      "full_name": "nominoodle/wondershare-uniconverter-utility",
+      "html_url": "https://github.com/nominoodle/wondershare-uniconverter-utility",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 223
     },
     "nostrface/nostrface": {
       "repo_id": 1493645193,
@@ -4684,6 +4894,13 @@
       "posted_at": "2026-11-27T18:41:49Z",
       "stars_at_post": 22
     },
+    "phoenixaayu05-pixel/spotify-adblock": {
+      "repo_id": 1491750068,
+      "full_name": "phoenixaayu05-pixel/spotify-adblock",
+      "html_url": "https://github.com/phoenixaayu05-pixel/spotify-adblock",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 224
+    },
     "phuryn/product-engineering": {
       "repo_id": 1438330757,
       "full_name": "phuryn/product-engineering",
@@ -4914,6 +5131,13 @@
       "html_url": "https://github.com/qzartec/quasar",
       "posted_at": "2026-12-11T02:21:30Z",
       "stars_at_post": 18
+    },
+    "qzhou711/robodaily": {
+      "repo_id": 1493469282,
+      "full_name": "qzhou711/robodaily",
+      "html_url": "https://github.com/qzhou711/robodaily",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 92
     },
     "qzhou711/robofig": {
       "repo_id": 1489204224,
@@ -5258,6 +5482,13 @@
       "posted_at": "2026-11-28T17:23:28Z",
       "stars_at_post": 45
     },
+    "rodriguesssssss/python-mediator": {
+      "repo_id": 1497670582,
+      "full_name": "Rodriguesssssss/Python-Mediator",
+      "html_url": "https://github.com/Rodriguesssssss/Python-Mediator",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 11
+    },
     "rogerborisov/procreate-pocket-companion": {
       "repo_id": 1472238834,
       "full_name": "rogerborisov/procreate-pocket-companion",
@@ -5307,6 +5538,20 @@
       "posted_at": "2026-11-27T18:41:49Z",
       "stars_at_post": 62
     },
+    "rpglab/ece6378-ml4ps": {
+      "repo_id": 1493097708,
+      "full_name": "rpglab/ECE6378-ML4PS",
+      "html_url": "https://github.com/rpglab/ECE6378-ML4PS",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 15
+    },
+    "rtgdgh/terraform-provider-k8sconnect": {
+      "repo_id": 1497864733,
+      "full_name": "rtgdgh/Terraform-Provider-K8sconnect",
+      "html_url": "https://github.com/rtgdgh/Terraform-Provider-K8sconnect",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 25
+    },
     "runanywhereai/trnrt": {
       "repo_id": 1440096236,
       "full_name": "RunanywhereAI/trnrt",
@@ -5348,6 +5593,13 @@
       "html_url": "https://github.com/saadhall941/mem-ai-labs",
       "posted_at": "2026-12-02T06:35:17Z",
       "stars_at_post": 277
+    },
+    "saddamalsalfi/robots_control_simulator": {
+      "repo_id": 1487616025,
+      "full_name": "saddamalsalfi/Robots_Control_Simulator",
+      "html_url": "https://github.com/saddamalsalfi/Robots_Control_Simulator",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 32
     },
     "sagarkrjha/minigit": {
       "repo_id": 1367321160,
@@ -5411,6 +5663,13 @@
       "html_url": "https://github.com/samlheath/ldsr-portable-x64",
       "posted_at": "2026-11-30T21:59:10Z",
       "stars_at_post": 287
+    },
+    "samrandmohamad45-pixel/xmind-8-pro-desktop": {
+      "repo_id": 1492453837,
+      "full_name": "samrandmohamad45-pixel/xmind-8-pro-desktop",
+      "html_url": "https://github.com/samrandmohamad45-pixel/xmind-8-pro-desktop",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 223
     },
     "samuelz12/research-sources": {
       "repo_id": 1465801358,
@@ -5727,6 +5986,20 @@
       "posted_at": "2026-11-29T17:27:41Z",
       "stars_at_post": 67
     },
+    "solarlifesolarservices-web/topaz-video-ai-pipeline": {
+      "repo_id": 1491755307,
+      "full_name": "solarlifesolarservices-web/topaz-video-ai-pipeline",
+      "html_url": "https://github.com/solarlifesolarservices-web/topaz-video-ai-pipeline",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 224
+    },
+    "solenvo/sparrow": {
+      "repo_id": 1494194593,
+      "full_name": "Solenvo/sparrow",
+      "html_url": "https://github.com/Solenvo/sparrow",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 20
+    },
     "sophie-nguyenthuthuy/data-engineer-a-z": {
       "repo_id": 1429536092,
       "full_name": "sophie-nguyenthuthuy/data-engineer-a-z",
@@ -5740,6 +6013,13 @@
       "html_url": "https://github.com/sous-labs/songe",
       "posted_at": "2026-11-26T11:29:48Z",
       "stars_at_post": 889
+    },
+    "souvc/dsh-dbcheck": {
+      "repo_id": 1484664810,
+      "full_name": "souvc/dsh-dbcheck",
+      "html_url": "https://github.com/souvc/dsh-dbcheck",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 10
     },
     "spacesky-cell/twinfix": {
       "repo_id": 1456324190,
@@ -5810,6 +6090,13 @@
       "html_url": "https://github.com/stageproof/stageproof",
       "posted_at": "2026-12-06T17:41:00Z",
       "stars_at_post": 10
+    },
+    "stanislavv01/pdfctx": {
+      "repo_id": 1473841698,
+      "full_name": "StanislavV01/pdfctx",
+      "html_url": "https://github.com/StanislavV01/pdfctx",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 492
     },
     "stardelt/stardelt": {
       "repo_id": 1453997446,
@@ -6007,6 +6294,13 @@
       "posted_at": "2026-12-03T10:59:44Z",
       "stars_at_post": 179
     },
+    "taskdeskdev/taskdesk": {
+      "repo_id": 1482768721,
+      "full_name": "taskdeskdev/taskdesk",
+      "html_url": "https://github.com/taskdeskdev/taskdesk",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 167
+    },
     "tayfunerbilen/servera": {
       "repo_id": 1487453834,
       "full_name": "tayfunerbilen/servera",
@@ -6140,6 +6434,13 @@
       "posted_at": "2026-12-12T02:11:21Z",
       "stars_at_post": 286
     },
+    "tianyucodings/nanoskydive": {
+      "repo_id": 1498429244,
+      "full_name": "TianyuCodings/NanoSkydive",
+      "html_url": "https://github.com/TianyuCodings/NanoSkydive",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 104
+    },
     "tiborequiem/framelens": {
       "repo_id": 1472383226,
       "full_name": "tiborequiem/framelens",
@@ -6189,12 +6490,26 @@
       "posted_at": "2026-12-06T17:41:00Z",
       "stars_at_post": 257
     },
+    "tongchen126/litenpu": {
+      "repo_id": 1492499395,
+      "full_name": "tongchen126/LiteNPU",
+      "html_url": "https://github.com/tongchen126/LiteNPU",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 13
+    },
     "tosun-si/duckless": {
       "repo_id": 1401527450,
       "full_name": "tosun-si/duckless",
       "html_url": "https://github.com/tosun-si/duckless",
       "posted_at": "2026-11-30T21:59:10Z",
       "stars_at_post": 19
+    },
+    "totallynotame123-png/topaz-sharpen-ai-environment": {
+      "repo_id": 1491755298,
+      "full_name": "totallynotame123-png/topaz-sharpen-ai-environment",
+      "html_url": "https://github.com/totallynotame123-png/topaz-sharpen-ai-environment",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 223
     },
     "tracebit-com/turingpot": {
       "repo_id": 1464433140,
@@ -6280,6 +6595,13 @@
       "posted_at": "2026-11-30T21:59:10Z",
       "stars_at_post": 253
     },
+    "ulasylmz/wondershare-mobiletrans-utility": {
+      "repo_id": 1492450672,
+      "full_name": "ulasylmz/wondershare-mobiletrans-utility",
+      "html_url": "https://github.com/ulasylmz/wondershare-mobiletrans-utility",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 223
+    },
     "ulrikadam/xenonos": {
       "repo_id": 1477092919,
       "full_name": "ulrikadam/XenonOS",
@@ -6363,6 +6685,13 @@
       "html_url": "https://github.com/vanwykstransfersandtours-hash/fnm-node-manager",
       "posted_at": "2026-12-12T02:11:21Z",
       "stars_at_post": 120
+    },
+    "varified/sideloading-software-catalog": {
+      "repo_id": 1491745505,
+      "full_name": "Varified/sideloading-software-catalog",
+      "html_url": "https://github.com/Varified/sideloading-software-catalog",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 225
     },
     "vellankikoti/docker-k8s-zero-to-hero": {
       "repo_id": 1446426883,
@@ -6497,6 +6826,13 @@
       "posted_at": "2026-12-12T02:11:21Z",
       "stars_at_post": 11
     },
+    "vtu28174-annu/hello-screen-bypass": {
+      "repo_id": 1491720438,
+      "full_name": "vtu28174-annu/hello-screen-bypass",
+      "html_url": "https://github.com/vtu28174-annu/hello-screen-bypass",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 225
+    },
     "vuglll/sqlbranch": {
       "repo_id": 1466966820,
       "full_name": "vuglll/SqlBranch",
@@ -6524,6 +6860,13 @@
       "html_url": "https://github.com/wahyud2000/vectorworks-fundamentals-2026",
       "posted_at": "2026-12-03T10:59:44Z",
       "stars_at_post": 328
+    },
+    "walidboulanouar/freefall": {
+      "repo_id": 1497050842,
+      "full_name": "walidboulanouar/freefall",
+      "html_url": "https://github.com/walidboulanouar/freefall",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 8765
     },
     "walkerjoko/lovo-ai-pro-2026": {
       "repo_id": 1475722387,
@@ -6854,6 +7197,13 @@
       "posted_at": "2026-11-27T18:41:49Z",
       "stars_at_post": 29
     },
+    "yarielorozco6-alt/covid-social-analysis": {
+      "repo_id": 1497811744,
+      "full_name": "yarielorozco6-alt/Covid-Social-Analysis",
+      "html_url": "https://github.com/yarielorozco6-alt/Covid-Social-Analysis",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 19
+    },
     "ydang186/newfangled-saturate": {
       "repo_id": 1475716190,
       "full_name": "ydang186/newfangled-saturate",
@@ -6881,6 +7231,13 @@
       "html_url": "https://github.com/Yihang-Lv/YHorizon-JM-Engineering",
       "posted_at": "2026-12-11T02:21:30Z",
       "stars_at_post": 26
+    },
+    "yogeshwari0105/pubg-new-state-pipeline": {
+      "repo_id": 1492443284,
+      "full_name": "yogeshwari0105/pubg-new-state-pipeline",
+      "html_url": "https://github.com/yogeshwari0105/pubg-new-state-pipeline",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 223
     },
     "yorkeccak/globalhackmap": {
       "repo_id": 1443265912,
@@ -6993,6 +7350,13 @@
       "html_url": "https://github.com/zaxiu88888/issue-rag",
       "posted_at": "2026-11-29T17:27:41Z",
       "stars_at_post": 506
+    },
+    "zellige-ai/basinkv": {
+      "repo_id": 1478613205,
+      "full_name": "zellige-ai/basinkv",
+      "html_url": "https://github.com/zellige-ai/basinkv",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 235
     },
     "zen-labs-corp/hatamoto": {
       "repo_id": 1435216227,
@@ -7268,6 +7632,13 @@
       "html_url": "https://github.com/bekov001/dsh-android",
       "posted_at": "2026-12-03T10:59:44Z",
       "stars_at_post": 186
+    },
+    "benjaminboisteux/xsplit-deployment-pipeline": {
+      "repo_id": 1492454181,
+      "full_name": "benjaminboisteux/xsplit-deployment-pipeline",
+      "html_url": "https://github.com/benjaminboisteux/xsplit-deployment-pipeline",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 223
     },
     "bentabet1967-ctrl/newfangled-saturate": {
       "repo_id": 1478303425,
@@ -7717,6 +8088,13 @@
       "posted_at": "2026-12-12T02:11:21Z",
       "stars_at_post": 120
     },
+    "felipemarifelipemari-sudo/xtream-codes-deployment-tool": {
+      "repo_id": 1492454355,
+      "full_name": "felipemarifelipemari-sudo/xtream-codes-deployment-tool",
+      "html_url": "https://github.com/felipemarifelipemari-sudo/xtream-codes-deployment-tool",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 224
+    },
     "felix-debug-1/marktext-markdown-editor": {
       "repo_id": 1478297500,
       "full_name": "felix-debug-1/marktext-markdown-editor",
@@ -7758,6 +8136,13 @@
       "html_url": "https://github.com/frontier-ai-next/ESpaDa",
       "posted_at": "2026-12-05T17:46:19Z",
       "stars_at_post": 38
+    },
+    "future-agi/omega": {
+      "repo_id": 1490952445,
+      "full_name": "future-agi/omega",
+      "html_url": "https://github.com/future-agi/omega",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 920
     },
     "future-agi/trajectdb": {
       "repo_id": 1496369507,
@@ -7842,6 +8227,20 @@
       "html_url": "https://github.com/greenteamsky/mem-labs-2026",
       "posted_at": "2026-11-29T17:27:41Z",
       "stars_at_post": 67
+    },
+    "h4ltbackend/yuzu-deployment-pipeline": {
+      "repo_id": 1492456760,
+      "full_name": "h4ltbackend/yuzu-deployment-pipeline",
+      "html_url": "https://github.com/h4ltbackend/yuzu-deployment-pipeline",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 226
+    },
+    "habib-123300/wondershare-edrawmax": {
+      "repo_id": 1492448460,
+      "full_name": "HABIB-123300/wondershare-edrawmax",
+      "html_url": "https://github.com/HABIB-123300/wondershare-edrawmax",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 223
     },
     "hacker2025998/cvedeck": {
       "repo_id": 1484474139,
@@ -7983,6 +8382,13 @@
       "posted_at": "2026-12-11T02:21:30Z",
       "stars_at_post": 189
     },
+    "indudissa132/zapier-deployment-config": {
+      "repo_id": 1492455885,
+      "full_name": "indudissa132/zapier-deployment-config",
+      "html_url": "https://github.com/indudissa132/zapier-deployment-config",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 226
+    },
     "infinitary-labs/infinitary-apps": {
       "repo_id": 1464393445,
       "full_name": "infinitary-labs/infinitary-apps",
@@ -8024,6 +8430,13 @@
       "html_url": "https://github.com/Ivory-73/cyberpunk-2077-modding-framework",
       "posted_at": "2026-11-30T21:59:10Z",
       "stars_at_post": 683
+    },
+    "izumasenseibarbosadeavela12-tech/sidestore-deployment-pipeline": {
+      "repo_id": 1491745540,
+      "full_name": "izumasenseibarbosadeavela12-tech/sidestore-deployment-pipeline",
+      "html_url": "https://github.com/izumasenseibarbosadeavela12-tech/sidestore-deployment-pipeline",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 225
     },
     "j-reach/agnes-video-generator": {
       "repo_id": 1473610345,
@@ -8347,6 +8760,13 @@
       "posted_at": "2026-11-26T11:29:48Z",
       "stars_at_post": 891
     },
+    "manmay01-bug/local-llm-chat-ui": {
+      "repo_id": 1493090724,
+      "full_name": "MANMAY01-bug/local-llm-chat-ui",
+      "html_url": "https://github.com/MANMAY01-bug/local-llm-chat-ui",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 225
+    },
     "marselnenaj/tachyon": {
       "repo_id": 1489865387,
       "full_name": "marselnenaj/tachyon",
@@ -8395,6 +8815,13 @@
       "html_url": "https://github.com/mdiri-ai/SoduWork",
       "posted_at": "2026-11-26T11:29:48Z",
       "stars_at_post": 8237
+    },
+    "mdkishere33/topaz-video-enhance-ai": {
+      "repo_id": 1491755736,
+      "full_name": "mdkishere33/topaz-video-enhance-ai",
+      "html_url": "https://github.com/mdkishere33/topaz-video-enhance-ai",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 224
     },
     "meh4058/crypto-analytics-platform": {
       "repo_id": 1490486950,
@@ -8536,6 +8963,13 @@
       "posted_at": "2026-11-27T18:41:49Z",
       "stars_at_post": 2076
     },
+    "nicolekorber70-collab/xyplorer-desktop-utility": {
+      "repo_id": 1492454424,
+      "full_name": "nicolekorber70-collab/xyplorer-desktop-utility",
+      "html_url": "https://github.com/nicolekorber70-collab/xyplorer-desktop-utility",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 231
+    },
     "nimongwe/hasselblad-phocus-3": {
       "repo_id": 1478296872,
       "full_name": "nimongwe/hasselblad-phocus-3",
@@ -8556,6 +8990,13 @@
       "html_url": "https://github.com/nmjfry/active-vision-transformers",
       "posted_at": "2026-12-07T22:31:00Z",
       "stars_at_post": 138
+    },
+    "nominoodle/wondershare-uniconverter-utility": {
+      "repo_id": 1492452118,
+      "full_name": "nominoodle/wondershare-uniconverter-utility",
+      "html_url": "https://github.com/nominoodle/wondershare-uniconverter-utility",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 223
     },
     "nvlabs/nanolize": {
       "repo_id": 1483717271,
@@ -8668,6 +9109,13 @@
       "html_url": "https://github.com/PemdesCiborelang/fujifilm-x-raw-studio",
       "posted_at": "2026-12-13T00:55:13Z",
       "stars_at_post": 120
+    },
+    "phoenixaayu05-pixel/spotify-adblock": {
+      "repo_id": 1491750068,
+      "full_name": "phoenixaayu05-pixel/spotify-adblock",
+      "html_url": "https://github.com/phoenixaayu05-pixel/spotify-adblock",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 224
     },
     "pierridotite/mobile-agent-testers": {
       "repo_id": 1460452633,
@@ -8984,6 +9432,13 @@
       "posted_at": "2026-11-30T21:59:10Z",
       "stars_at_post": 287
     },
+    "samrandmohamad45-pixel/xmind-8-pro-desktop": {
+      "repo_id": 1492453837,
+      "full_name": "samrandmohamad45-pixel/xmind-8-pro-desktop",
+      "html_url": "https://github.com/samrandmohamad45-pixel/xmind-8-pro-desktop",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 223
+    },
     "sandersxiang/vectorworks-landmark-2026": {
       "repo_id": 1475724766,
       "full_name": "sandersxiang/vectorworks-landmark-2026",
@@ -9145,6 +9600,13 @@
       "posted_at": "2026-11-29T17:27:41Z",
       "stars_at_post": 67
     },
+    "solarlifesolarservices-web/topaz-video-ai-pipeline": {
+      "repo_id": 1491755307,
+      "full_name": "solarlifesolarservices-web/topaz-video-ai-pipeline",
+      "html_url": "https://github.com/solarlifesolarservices-web/topaz-video-ai-pipeline",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 224
+    },
     "sous-labs/songe": {
       "repo_id": 1465322684,
       "full_name": "sous-labs/songe",
@@ -9285,6 +9747,13 @@
       "posted_at": "2026-12-12T02:11:21Z",
       "stars_at_post": 286
     },
+    "tianyucodings/nanoskydive": {
+      "repo_id": 1498429244,
+      "full_name": "TianyuCodings/NanoSkydive",
+      "html_url": "https://github.com/TianyuCodings/NanoSkydive",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 104
+    },
     "tiger-ai-lab/websitebench": {
       "repo_id": 1445663842,
       "full_name": "TIGER-AI-Lab/WebsiteBench",
@@ -9334,6 +9803,13 @@
       "posted_at": "2026-12-05T17:46:19Z",
       "stars_at_post": 342
     },
+    "ulasylmz/wondershare-mobiletrans-utility": {
+      "repo_id": 1492450672,
+      "full_name": "ulasylmz/wondershare-mobiletrans-utility",
+      "html_url": "https://github.com/ulasylmz/wondershare-mobiletrans-utility",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 223
+    },
     "unitvy6-source/softube-marshall-kerry-king": {
       "repo_id": 1478312228,
       "full_name": "unitvy6-source/softube-marshall-kerry-king",
@@ -9369,6 +9845,13 @@
       "posted_at": "2026-12-13T00:55:13Z",
       "stars_at_post": 120
     },
+    "varified/sideloading-software-catalog": {
+      "repo_id": 1491745505,
+      "full_name": "Varified/sideloading-software-catalog",
+      "html_url": "https://github.com/Varified/sideloading-software-catalog",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 225
+    },
     "vishalkaravadara07/ccleaner-pro-utility": {
       "repo_id": 1479142700,
       "full_name": "vishalkaravadara07/ccleaner-pro-utility",
@@ -9382,6 +9865,13 @@
       "html_url": "https://github.com/voyager-so/vork",
       "posted_at": "2026-11-27T18:41:49Z",
       "stars_at_post": 1760
+    },
+    "vtu28174-annu/hello-screen-bypass": {
+      "repo_id": 1491720438,
+      "full_name": "vtu28174-annu/hello-screen-bypass",
+      "html_url": "https://github.com/vtu28174-annu/hello-screen-bypass",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 225
     },
     "w01fb0ss/pibot": {
       "repo_id": 1466272233,
@@ -9403,6 +9893,13 @@
       "html_url": "https://github.com/wahyud2000/vectorworks-fundamentals-2026",
       "posted_at": "2026-12-03T10:59:44Z",
       "stars_at_post": 328
+    },
+    "walidboulanouar/freefall": {
+      "repo_id": 1497050842,
+      "full_name": "walidboulanouar/freefall",
+      "html_url": "https://github.com/walidboulanouar/freefall",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 8765
     },
     "walkerjoko/lovo-ai-pro-2026": {
       "repo_id": 1475722387,
@@ -9529,6 +10026,13 @@
       "html_url": "https://github.com/Yihang-Lv/YHorizon-JM-Engineering",
       "posted_at": "2026-12-11T02:21:30Z",
       "stars_at_post": 26
+    },
+    "yogeshwari0105/pubg-new-state-pipeline": {
+      "repo_id": 1492443284,
+      "full_name": "yogeshwari0105/pubg-new-state-pipeline",
+      "html_url": "https://github.com/yogeshwari0105/pubg-new-state-pipeline",
+      "posted_at": "2026-12-16T04:07:50Z",
+      "stars_at_post": 223
     },
     "ysunyang4/nexus": {
       "repo_id": 1456652206,
